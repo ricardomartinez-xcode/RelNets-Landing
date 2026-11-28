@@ -32,7 +32,7 @@ test('existing install route and manifest remain available', () => {
 });
 test('public FAQs describe digital services and remove legacy infrastructure builder links', () => {
  const faq=read('app/FAQs/page.tsx');
- for (const phrase of ['sitios web profesionales','sistemas de citas','automatizaciones','sistemas administrativos','chatbots y asistentes de IA']) assert.ok(faq.toLowerCase().includes(phrase), phrase);
+ for (const phrase of ['sitios web profesionales','sistemas de citas','automatizaciones','sistemas administrativos','chatbots y asistentes de ia']) assert.ok(faq.toLowerCase().includes(phrase), phrase);
  assert.doesNotMatch(faq,/builder\.relead\.com\.mx|RelNet by ReLead/i);
  assert.match(faq,/sales@relnets\.com/);
 });

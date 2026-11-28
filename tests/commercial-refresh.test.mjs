@@ -36,3 +36,7 @@ test('public FAQs describe digital services and remove legacy infrastructure bui
  assert.doesNotMatch(faq,/builder\.relead\.com\.mx|RelNet by ReLead/i);
  assert.match(faq,/sales@relnets\.com/);
 });
+test('Vercel Node runtime is pinned to the configured major version', () => {
+ const manifest=JSON.parse(read('package.json'));
+ assert.equal(manifest.engines.node,'24.x');
+});

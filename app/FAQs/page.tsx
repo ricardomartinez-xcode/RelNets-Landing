@@ -1,157 +1,52 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { FAQGroup } from '@/components/ui/FAQGroup';
 import { PublicAdSlot } from '@/components/monetization/PublicAdSlot';
 import styles from './faqs.module.css';
 
-const adminUrl = 'https://builder.relead.com.mx/';
+const CONTACT = 'mailto:sales@relnets.com?subject=Consulta%20sobre%20servicios%20RelNets';
 
 export const metadata: Metadata = {
-  title: 'FAQs | RelNet by ReLead',
-  description: 'Preguntas frecuentes sobre RelNet, instalación, red privada, seguridad, acceso remoto y uso móvil.'
+  title: 'Preguntas frecuentes | RelNets',
+  description: 'Respuestas sobre diseño web, sistemas de citas, automatizaciones, sistemas administrativos y asistentes de IA de RelNets.'
 };
 
 export default function FAQsPage() {
-  return (
-    <main className={styles.page}>
-      <header className={styles.header}>
-        <div>
-          <span className={styles.kicker}>Centro de ayuda</span>
-          <h1>Preguntas frecuentes</h1>
-          <p>Respuestas rápidas sobre cómo se instala, conecta y opera RelNet en los escenarios que ya soporta la plataforma.</p>
-        </div>
-        <div className={styles.headerActions}>
-          <Link href="/install" className={styles.primaryAction}>Ir a instalación</Link>
-          <a href={adminUrl} className={styles.secondaryAction}>Abrir Builder ↗</a>
-        </div>
-      </header>
-
-      <div className={styles.notice}>
-        <span>Documentación de producto</span>
-        <p>Estas respuestas describen capacidades publicadas por RelNet. Las opciones disponibles para un nodo dependen de su sistema operativo, capacidades declaradas y permisos.</p>
+  return <main className={styles.page}>
+    <header className={styles.header}>
+      <div>
+        <span className={styles.kicker}>Centro de información</span>
+        <h1>Preguntas frecuentes</h1>
+        <p>Lo esencial para conocer nuestros servicios, entender el proceso y comenzar tu proyecto digital.</p>
       </div>
-
-      <PublicAdSlot surface="public_docs" format="contextual_ad" placement="faqs_after_intro" />
-
-      <div className={styles.groups}>
-        <FAQGroup
-          title="General"
-          description="Qué es RelNet y cómo se organiza la plataforma."
-          items={[
-            {
-              question: '¿Qué es RelNet?',
-              answer: <p>RelNet conecta equipos dentro de una red privada y añade un plano central para administrar nodos, políticas, telemetría, archivos y acciones remotas.</p>
-            },
-            {
-              question: '¿Console y Admin son lo mismo?',
-              answer: <p>No. Console está orientada a la operación cotidiana de nodos y red; Admin concentra funciones administrativas, observabilidad, recuperación y mantenimiento de la plataforma.</p>
-            },
-            {
-              question: '¿Qué equipos puedo incorporar?',
-              answer: <p>El sitio actual contempla nodos Windows y Linux, además de acceso móvil mediante la experiencia web y los flujos disponibles para iPhone/iPad.</p>
-            }
-          ]}
-        />
-
-        <FAQGroup
-          title="Instalación y plataformas"
-          description="Cómo entrar a RelNet desde escritorio o móvil."
-          items={[
-            {
-              question: '¿Dónde empiezo la instalación?',
-              answer: <p>Usa el <Link href="/install">workspace de instalación</Link>. Ahí se muestran las opciones por plataforma y los accesos existentes a Console, Admin e instrucciones para iOS.</p>
-            },
-            {
-              question: '¿Existe una experiencia para iPhone o iPad?',
-              answer: <p>Sí. La ruta de instalación incluye la Web App de RelNet Console y el kit de Atajos para acciones compatibles desde iOS y Siri.</p>
-            },
-            {
-              question: '¿Android tiene aplicación nativa?',
-              answer: <p>La experiencia publicada actualmente utiliza la PWA/Console web. El sitio no presenta el APK nativo como una descarga final disponible.</p>
-            }
-          ]}
-        />
-
-        <FAQGroup
-          title="Red y acceso remoto"
-          description="Conectividad, nodos y operación dentro de la red privada."
-          items={[
-            {
-              question: '¿RelNet expone directamente mis equipos a Internet?',
-              answer: <p>La arquitectura descrita por el producto conecta los nodos dentro de una red privada RelNet Mesh y concentra la operación remota en sus superficies de control.</p>
-            },
-            {
-              question: '¿Puedo ejecutar comandos remotos?',
-              answer: <p>Los nodos que declaran capacidades de terminal pueden ejecutar operaciones remotas desde las superficies y flujos autorizados. La capacidad concreta depende del nodo y su sistema operativo.</p>
-            },
-            {
-              question: '¿RelNet puede funcionar como nodo de salida?',
-              answer: <p>RelNet contempla nodos de salida autorizados para enrutar tráfico cuando esa capacidad está habilitada y permitida para el nodo.</p>
-            },
-            {
-              question: '¿Puedo mover archivos entre nodos?',
-              answer: <p>La plataforma publica capacidades de transferencia y recursos compartidos entre nodos compatibles dentro de la red privada.</p>
-            }
-          ]}
-        />
-
-        <FAQGroup
-          title="Seguridad e identidad"
-          description="Cómo se controla quién entra y qué puede hacer cada nodo."
-          items={[
-            {
-              question: '¿Cómo se identifica un nodo?',
-              answer: <p>El producto describe identidad Ed25519 por nodo, aprobación explícita y capacidades declaradas para separar la identidad del equipo de los permisos de operación.</p>
-            },
-            {
-              question: '¿Vincular un equipo le da acceso total automáticamente?',
-              answer: <p>No. RelNet separa vinculación, aprobación, reautenticación, capacidades y políticas. La incorporación de un nodo no equivale a conceder acceso irrestricto.</p>
-            },
-            {
-              question: '¿Cómo se protegen las acciones remotas?',
-              answer: <p>El sitio actual menciona políticas por nodo, rotación de credenciales, actualizaciones firmadas y leases de comandos como parte del modelo de operación protegida.</p>
-            }
-          ]}
-        />
-
-        <FAQGroup
-          title="Móvil e iPhone"
-          description="Console, Atajos y acciones desde el teléfono."
-          items={[
-            {
-              question: '¿Los Atajos de iOS guardan el token en cada atajo?',
-              answer: <p>El kit publicado usa un atajo base “RelNet · API” para centralizar el token; los demás flujos llaman a ese helper en lugar de duplicarlo.</p>
-            },
-            {
-              question: '¿Puedo usar Siri con RelNet?',
-              answer: <p>Sí, para los Atajos documentados en el kit móvil. La acción final sigue dependiendo de que el nodo esté en línea y declare la capacidad solicitada.</p>
-            },
-            {
-              question: '¿Dónde están las instrucciones completas de iOS?',
-              answer: <p>Están enlazadas desde <Link href="/install">Instalación</Link>, junto con el paquete público de instrucciones y los flujos disponibles.</p>
-            }
-          ]}
-        />
-
-        <FAQGroup
-          title="Administración y problemas"
-          description="Qué revisar cuando algo no aparece o no responde."
-          items={[
-            {
-              question: 'Un nodo aparece pero una acción no está disponible. ¿Por qué?',
-              answer: <p>Las acciones se condicionan a las capacidades declaradas por el nodo, su estado efectivo y los permisos aplicables. Revisa primero esos datos antes de asumir un fallo de la interfaz.</p>
-            },
-            {
-              question: '¿Dónde reviso la salud o administración de la plataforma?',
-              answer: <p>Usa <a href={adminUrl}>Builder</a> para las funciones administrativas y de observabilidad que estén habilitadas para tu sesión.</p>
-            },
-            {
-              question: '¿Dónde consulto la información legal?',
-              answer: <p>Las rutas <Link href="/privacy">Privacidad</Link> y <Link href="/terms">Términos</Link> permanecen como secciones principales del sitio.</p>
-            }
-          ]}
-        />
-      </div>
-    </main>
-  );
+      <div className={styles.headerActions}><a className={styles.primaryAction} href={CONTACT}>Consultar mi proyecto</a></div>
+    </header>
+    <div className={styles.notice}><span>¿No encuentras tu respuesta?</span><p>Cuéntanos qué necesitas resolver y te orientaremos sobre el tipo de solución que puede funcionar para tu negocio.</p></div>
+    <PublicAdSlot surface="public_docs" format="contextual_ad" placement="faqs_after_intro" />
+    <div className={styles.groups}>
+      <FAQGroup title="Servicios" description="Qué podemos diseñar y desarrollar." items={[
+        {question:'¿Qué tipo de proyectos realiza RelNets?',answer:<p>Diseñamos sitios web profesionales, sistemas de citas y reservaciones, automatizaciones, sistemas administrativos, chatbots y asistentes de IA, además de diseño digital.</p>},
+        {question:'¿Pueden crear una solución desde cero?',answer:<p>Sí. Podemos partir de una necesidad, proceso o idea y definir una solución a medida. Primero revisamos el alcance y las prioridades para proponer una ruta viable.</p>},
+        {question:'¿También pueden mejorar una página o sistema que ya existe?',answer:<p>Podemos revisar un proyecto existente y valorar mejoras de diseño, experiencia, rendimiento, integraciones o funcionalidades. La viabilidad depende del acceso y de la tecnología actual.</p>}
+      ]}/>
+      <FAQGroup title="Cotización y tiempos" description="Cómo definimos alcance, inversión y calendario." items={[
+        {question:'¿Cuánto cuesta un sitio web o sistema?',answer:<p>El costo depende de las páginas, funcionalidades, integraciones, contenido y nivel de personalización. Después de conocer el proyecto, entregamos una propuesta con alcance y costos definidos.</p>},
+        {question:'¿Cuánto tarda un proyecto?',answer:<p>El calendario depende de la complejidad, los materiales disponibles y las validaciones necesarias. La propuesta establece entregables y tiempos estimados antes de iniciar.</p>},
+        {question:'¿La cotización tiene algún compromiso?',answer:<p>No. La conversación inicial sirve para entender la necesidad. Antes de comenzar, revisas y aceptas la propuesta y sus condiciones.</p>}
+      ]}/>
+      <FAQGroup title="Desarrollo y acompañamiento" description="Qué ocurre durante y después de la entrega." items={[
+        {question:'¿Puedo revisar el avance antes de publicar?',answer:<p>Sí. El proceso contempla revisiones y validaciones de los entregables acordados antes del lanzamiento.</p>},
+        {question:'¿Ofrecen mantenimiento y soporte?',answer:<p>Podemos incluir opciones de mantenimiento, soporte y evolución según las necesidades del proyecto. Se describen por separado en la propuesta.</p>},
+        {question:'¿Quién administra el dominio y los contenidos?',answer:<p>Definimos desde el inicio los accesos, responsabilidades y forma de administración. La propuesta especifica qué cuentas y servicios necesita el proyecto.</p>}
+      ]}/>
+      <FAQGroup title="Automatización e inteligencia artificial" description="Integraciones, chatbots y asistentes." items={[
+        {question:'¿Qué procesos se pueden automatizar?',answer:<p>Podemos evaluar tareas repetitivas como recepción de solicitudes, avisos, captura de datos, seguimiento y generación de reportes. La automatización se diseña según tus herramientas y reglas de negocio.</p>},
+        {question:'¿Un chatbot puede atender a mis clientes?',answer:<p>Puede responder preguntas frecuentes y orientar a las personas con información que tú autorices. También podemos definir cuándo debe transferir la conversación a una persona.</p>},
+        {question:'¿Un asistente de IA puede ejecutar cualquier acción?',answer:<p>No debe tener permisos ilimitados. Definimos herramientas, fuentes de información, límites y aprobaciones para que las acciones sensibles requieran supervisión.</p>}
+      ]}/>
+      <FAQGroup title="Comenzar" description="Cómo dar el primer paso." items={[
+        {question:'¿Qué información debo compartir para solicitar una propuesta?',answer:<p>Basta con explicar brevemente a qué se dedica tu negocio, qué problema quieres resolver y qué resultado esperas. No envíes contraseñas ni datos sensibles por correo.</p>},
+        {question:'¿Cómo puedo contactar a RelNets?',answer:<p>Puedes <a href={CONTACT}>escribirnos por correo</a> con una descripción de tu idea. Te responderemos para conocer los detalles y valorar los siguientes pasos.</p>}
+      ]}/>
+    </div>
+  </main>;
 }

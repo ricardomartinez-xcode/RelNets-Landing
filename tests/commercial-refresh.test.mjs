@@ -30,3 +30,9 @@ test('existing install route and manifest remain available', () => {
  assert.equal(existsSync(join(root,'app/install/page.tsx')),true);
  const manifest=JSON.parse(read('public/manifest.webmanifest')); assert.equal(manifest.name,'RelNets');
 });
+test('public FAQs describe digital services and remove legacy infrastructure builder links', () => {
+ const faq=read('app/FAQs/page.tsx');
+ for (const phrase of ['sitios web profesionales','sistemas de citas','automatizaciones','sistemas administrativos','chatbots y asistentes de IA']) assert.ok(faq.toLowerCase().includes(phrase), phrase);
+ assert.doesNotMatch(faq,/builder\.relead\.com\.mx|RelNet by ReLead/i);
+ assert.match(faq,/sales@relnets\.com/);
+});

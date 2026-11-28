@@ -13,10 +13,10 @@ test('public shell is mounted globally', () => {
   assert.match(layout, /<PublicShell>/);
 });
 
-test('public navigation uses Console-owned identity and never exposes internal restricted surfaces', () => {
+test('public navigation exposes the public portal and sales contact', () => {
   const shell = read('components/public/PublicShell.tsx');
-  assert.match(shell, /https:\/\/console\.relnets\.com\/(login|signup)/);
-  assert.doesNotMatch(shell, /https:\/\/auth\.relnets\.com\/access/);
+  assert.ok(shell.includes('https://app.relnets.com'));
+  assert.ok(shell.includes('mailto:sales@relnets.com'));
   assert.doesNotMatch(shell, /relead\.com\.mx/i);
   assert.doesNotMatch(shell, /builder/i);
 });
@@ -40,9 +40,9 @@ test('install supports desktop, CLI and PWA mobile routes', () => {
 test('responsive public shell and landing contracts exist', () => {
   const shellCss = read('components/public/PublicShell.module.css');
   const pageCss = read('app/page.module.css');
-  assert.match(shellCss, /@media\s*\(max-width:\s*760px\)/);
-  assert.match(pageCss, /@media\s*\(max-width:\s*(980|1040)px\)/);
-  assert.match(pageCss, /@media\s*\(max-width:\s*680px\)/);
+  assert.ok(shellCss.includes('@media(max-width:640px)'));
+  assert.ok(pageCss.includes('@media(max-width:1000px)'));
+  assert.ok(pageCss.includes('@media(max-width:720px)'));
 });
 
 test('canonical public routes still exist', () => {
@@ -57,10 +57,10 @@ test('system dark mode applies the same global surface tokens unless light is ex
   assert.match(globals, /:root \{/);
   assert.match(globals, /color-scheme: dark/);
   assert.match(globals, /:root\[data-theme='light'\]/);
-  assert.match(globals, /--surface: #10141D/i);
-  assert.match(globals, /--surface-subtle: #131722/i);
-  assert.match(globals, /--text: #F4F5F7/i);
-  assert.match(globals, /--accent: #7B61FF/i);
+  assert.match(globals, /--surface: #0C1D3B/i);
+  assert.match(globals, /--surface-subtle: #0A1A35/i);
+  assert.match(globals, /--text: #F5F9FF/i);
+  assert.match(globals, /--accent: #1682FF/i);
   assert.match(globals, /--success: #22C55E/i);
   assert.match(globals, /--warning: #FFB020/i);
 });

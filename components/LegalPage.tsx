@@ -51,7 +51,7 @@ export function LegalPage({ eyebrow, title, summary, updatedAt, sections }: Lega
         </div>
 
         <footer className={styles.footer}>
-          <span>ReLead · Información legal</span>
+          <span>RelNets · Información legal</span>
           <Link href={eyebrow === 'Privacidad' ? '/terms' : '/privacy'}>
             {eyebrow === 'Privacidad' ? 'Consultar Términos y Condiciones →' : 'Consultar Aviso de Privacidad →'}
           </Link>

@@ -1,65 +1,32 @@
-
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-
 const root = process.cwd();
 const read = (path) => readFileSync(join(root, path), 'utf8');
-
-test('commercial pricing and AI credits match approved catalog', () => {
-  const home = read('app/page.tsx');
-  assert.match(home, /\$199 MXN/);
-  assert.match(home, /\$1,990/);
-  assert.match(home, /\$499 MXN/);
-  assert.match(home, /\$4,990/);
-  assert.match(home, /1,200 créditos de IA/i);
-  assert.match(home, /5,000 créditos de IA/i);
-  assert.match(home, /Consultar con ventas/i);
+test('landing is positioned around commercial digital solutions', () => {
+ const home=read('app/page.tsx');
+ for (const phrase of ['Sitios web profesionales','Citas y reservaciones','Automatización de procesos','Sistemas administrativos','Chatbots y asistentes IA','Diseño digital']) assert.ok(home.includes(phrase), phrase);
+ assert.match(home,/negocio/); assert.match(home,/Solicitar una cotización/);
 });
-
-test('public URLs use relnets.com and Console-owned identity only', () => {
-  const home = read('app/page.tsx');
-  const shell = read('components/public/PublicShell.tsx');
-  const install = read('app/install/InstallExperience.tsx');
-  for (const source of [home, shell, install]) {
-    assert.doesNotMatch(source, /relead\.com\.mx/i);
-    assert.doesNotMatch(source, /builder/i);
-  }
-  const publicSources = home + shell + install;
-  assert.match(publicSources, /console\.relnets\.com/i);
-  assert.match(publicSources, /relnets\.com/i);
-  assert.doesNotMatch(publicSources, /auth\.relnets\.com\/access/i);
+test('commercial landing has a clear process, example cards and contact path', () => {
+ const home=read('app/page.tsx'); const shell=read('components/public/PublicShell.tsx');
+ assert.match(home,/Te escuchamos/); assert.match(home,/Desarrollamos y validamos/); assert.match(home,/Representaciones conceptuales/);
+ assert.match(home,/sales@relnets\.com/); assert.match(shell,/Soluciones digitales/); assert.match(shell,/mailto:sales@relnets\.com/);
 });
-
-test('mobile install is PWA-first with VPN profile', () => {
-  const install = read('app/install/InstallExperience.tsx');
-  assert.match(install, /PWA/i);
-  assert.match(install, /pantalla de inicio/i);
-  assert.match(install, /perfil VPN/i);
-  assert.match(install, /install\.relnets\.com/i);
+test('brand metadata and legal pages use RelNets domain and identity', () => {
+ const layout=read('app/layout.tsx'); const privacy=read('app/privacy/page.tsx'); const terms=read('app/terms/page.tsx');
+ assert.match(layout,/Soluciones digitales para negocios/); assert.match(layout,/https:\/\/relnets\.com/);
+ for(const source of [privacy,terms]) { assert.match(source,/RelNets/); assert.doesNotMatch(source,/ReLead|relead\.com\.mx/i); }
 });
-
-test('landing describes sponsored monetization without paid-plan ads', () => {
-  const home = read('app/page.tsx');
-  assert.match(home, /Patrocinado|Publicidad/i);
-  assert.match(home, /Free/i);
-  assert.match(home, /Sin anuncios/i);
-  assert.match(home, /Pro/i);
-  assert.match(home, /Team/i);
+test('advertising is reserved discreetly and remains feature-flagged', () => {
+ const home=read('app/page.tsx'); const slot=read('components/monetization/PublicAdSlot.tsx');
+ assert.match(home,/CONTENIDO Y RECURSOS/); assert.match(home,/PublicAdSlot/); assert.match(slot,/monetizationEnabled\(\)/);
 });
-
-test('AI section exposes Agent RelNets only as MCP API integration', () => {
-  const home = read('app/page.tsx');
-  assert.match(home, /Agent RelNets/i);
-  assert.match(home, /MCP/i);
-  assert.match(home, /API/i);
-  assert.match(home, /ChatGPT/i);
+test('existing app portal remains linked without being presented as a commercial service', () => {
+ const shell=read('components/public/PublicShell.tsx'); assert.match(shell,/https:\/\/app\.relnets\.com/);
 });
-
-test('PWA manifest is present', () => {
-  assert.equal(existsSync(join(root, 'public/manifest.webmanifest')), true);
-  const manifest = JSON.parse(read('public/manifest.webmanifest'));
-  assert.equal(manifest.name, 'RelNets');
-  assert.equal(manifest.display, 'standalone');
+test('existing install route and manifest remain available', () => {
+ assert.equal(existsSync(join(root,'app/install/page.tsx')),true);
+ const manifest=JSON.parse(read('public/manifest.webmanifest')); assert.equal(manifest.name,'RelNets');
 });

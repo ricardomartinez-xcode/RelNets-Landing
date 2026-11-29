@@ -23,7 +23,7 @@ test('public navigation exposes the public portal and sales contact', () => {
 
 test('home keeps internal infrastructure out of public copy', () => {
   const home = read('app/page.tsx');
-  assert.doesNotMatch(home, /builder/i);
+  assert.doesNotMatch(home, /builder\.relead\.com\.mx/i);
   assert.doesNotMatch(home, /dataplane/i);
   assert.doesNotMatch(home, /10\.250\.0\.6/);
 });

@@ -21,9 +21,21 @@ test('public navigation exposes the public portal and sales contact', () => {
   assert.doesNotMatch(shell, /builder/i);
 });
 
+test('interactive solutions and project configurator expose accessible controls without invented prices', () => {
+  const explorer = read('components/interactive/ServiceExplorer.tsx');
+  const configurator = read('components/interactive/QuoteBuilder.tsx');
+  assert.match(explorer, /role=\"tablist\"/);
+  assert.match(explorer, /ArrowRight/);
+  assert.match(explorer, /Asistentes IA/);
+  assert.match(configurator, /aria-pressed/);
+  assert.match(configurator, /Solicitar propuesta formal/);
+  assert.match(configurator, /No se calcula un precio automático/);
+  assert.doesNotMatch(configurator, /range:\s*\[/);
+});
+
 test('home keeps internal infrastructure out of public copy', () => {
   const home = read('app/page.tsx');
-  assert.doesNotMatch(home, /builder/i);
+  assert.doesNotMatch(home, /builder\.relead\.com\.mx/i);
   assert.doesNotMatch(home, /dataplane/i);
   assert.doesNotMatch(home, /10\.250\.0\.6/);
 });

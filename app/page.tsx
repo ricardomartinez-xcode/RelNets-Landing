@@ -1,6 +1,8 @@
 import Image from 'next/image';
 import { PublicAdSlot } from '@/components/monetization/PublicAdSlot';
 import styles from './page.module.css';
+import ServiceExplorer from '@/components/interactive/ServiceExplorer';
+import QuoteBuilder from '@/components/interactive/QuoteBuilder';
 
 const CONTACT = 'mailto:sales@relnets.com?subject=Quiero%20un%20proyecto%20digital';
 const services = [
@@ -67,6 +69,10 @@ export default function Home() {
       </div>
     </section>
 
+    <section className={styles.interactiveSolutions} id="explorar">
+      <div className={styles.shell}><div className={styles.sectionHeading}><div><p className={styles.sectionTag}>EXPLORA A TU RITMO</p><h2>Encuentra la solución<br /><span>que necesitas.</span></h2></div><p>Selecciona una categoría y descubre cómo podemos transformar una necesidad en una herramienta concreta.</p></div><ServiceExplorer /></div>
+    </section>
+
     <section className={styles.services} id="servicios">
       <div className={styles.shell}>
         <div className={styles.sectionHeading}><div><p className={styles.sectionTag}>LO QUE PODEMOS HACER</p><h2>Soluciones para cada etapa<br /><span>de tu negocio.</span></h2></div><p>Desde tu primera página web hasta sistemas que conectan toda tu operación. Empezamos por lo que necesitas y construimos a partir de ahí.</p></div>
@@ -96,6 +102,8 @@ export default function Home() {
     <section className={styles.pricing} id="cotizar">
       <div className={styles.shell + ' ' + styles.pricingInner}><div><p className={styles.sectionTag}>PROPUESTA A TU MEDIDA</p><h2>El proyecto correcto empieza con <span>una buena conversación.</span></h2><p>Cada negocio tiene objetivos y procesos distintos. Revisamos lo que necesitas y preparamos una propuesta con alcance, entregables, tiempos y costos definidos antes de comenzar.</p><ul><li>Alcance y prioridades por escrito</li><li>Costos transparentes antes de iniciar</li><li>Opciones de soporte y evolución</li></ul><a className={styles.primary} href={CONTACT}>Solicitar una cotización <span>↗</span></a></div><div className={styles.quoteCard}><span className={styles.quoteMark}>“</span><p>Cuéntanos qué te gustaría mejorar. Nosotros te ayudamos a encontrar el camino digital más conveniente.</p><div><Image src="/relnets-mark.svg" alt="" width={38} height={38}/><span><b>RelNets</b><small>Soluciones digitales</small></span></div></div></div>
     </section>
+
+    <section className={styles.configurator} id="configurador"><div className={styles.shell}><div className={styles.sectionHeading}><div><p className={styles.sectionTag}>CONFIGURADOR INTERACTIVO</p><h2>Dale forma a tu proyecto<br /><span>desde la primera idea.</span></h2></div><p>Selecciona el tipo de solución, define el alcance y comparte el contexto. Con esa información prepararemos una propuesta clara y ajustada a tu negocio.</p></div><QuoteBuilder /></div></section>
 
     <section className={styles.adBand} aria-label="Espacio para patrocinadores"><div className={styles.shell}><div><span>CONTENIDO Y RECURSOS</span><p>Próximamente, guías y herramientas para impulsar tu negocio.</p></div><PublicAdSlot surface="public_landing" format="contextual_ad" placement="home-resources" consent="unknown"/></div></section>
 

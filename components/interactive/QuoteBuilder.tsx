@@ -1,6 +1,147 @@
 'use client';
-import {useMemo,useState} from 'react';import styles from './interactive.module.css';
-const types=[{name:'Sitio web',range:[5000,15000]},{name:'Citas / reservaciones',range:[8000,25000]},{name:'Automatización',range:[5000,20000]},{name:'Sistema administrativo',range:[15000,60000]},{name:'Chatbot / IA',range:[8000,35000]},{name:'Diseño digital',range:[3000,12000]}];
-const complexity=[{label:'Esencial',mult:1},{label:'Intermedio',mult:1.55},{label:'Avanzado',mult:2.25}];
-const fmt=(n:number)=>n.toLocaleString('es-MX',{style:'currency',currency:'MXN',maximumFractionDigits:0});
-export default function QuoteBuilder(){const [type,setType]=useState(0),[level,setLevel]=useState(0),[extras,setExtras]=useState<string[]>([]),[contact,setContact]=useState('');const estimate=useMemo(()=>{const base=types[type].range;return [base[0]*complexity[level].mult,base[1]*complexity[level].mult]},[type,level]);const opts=['Contenido y SEO inicial','Integraciones externas','Mantenimiento / soporte'];const toggle=(s:string)=>setExtras(old=>old.includes(s)?old.filter(x=>x!==s):[...old,s]);const mail=`mailto:sales@relnets.com?subject=${encodeURIComponent('Solicitud de cotización RelNets')}&body=${encodeURIComponent(`Tipo: ${types[type].name}\nNivel: ${complexity[level].label}\nComplementos: ${extras.join(', ')||'Sin seleccionar'}\nEstimación orientativa: ${fmt(estimate[0])}–${fmt(estimate[1])}\n${contact}\n\nSolicito una propuesta formal.`)}`;return <div className={styles.quoteBuilder}><div className={styles.quoteSteps}><div><label>01 · ¿Qué necesitas?</label><div className={styles.choiceGrid}>{types.map((t,i)=><button key={t.name} onClick={()=>setType(i)} className={type===i?styles.selected:''}>{t.name}</button>)}</div></div><div><label>02 · Alcance aproximado</label><div className={styles.levels}>{complexity.map((x,i)=><button key={x.label} onClick={()=>setLevel(i)} className={level===i?styles.selected:''}>{x.label}</button>)}</div></div><div><label>03 · Considera también</label>{opts.map(x=><label className={styles.check} key={x}><input type="checkbox" checked={extras.includes(x)} onChange={()=>toggle(x)}/>{x}</label>)}</div><div><label>04 · Contexto (opcional)</label><textarea value={contact} onChange={e=>setContact(e.target.value)} placeholder="Cuéntanos brevemente sobre tu negocio, objetivo o necesidad…" rows={3}/></div></div><aside className={styles.estimate}><span>ESTIMACIÓN ORIENTATIVA</span><strong>{fmt(estimate[0])} – {fmt(estimate[1])}</strong><small>MXN · No es una cotización ni compromiso. El precio final depende del alcance, integraciones y validación del proyecto.</small><a href={mail}>Solicitar propuesta formal ↗</a><button className={styles.reset} onClick={()=>{setType(0);setLevel(0);setExtras([]);setContact('')}}>Reiniciar configurador</button></aside></div>}
+
+import { useMemo, useState } from 'react';
+import styles from './interactive.module.css';
+
+const projectTypes = [
+  'Sitio web',
+  'Citas / reservaciones',
+  'Automatización',
+  'Sistema administrativo',
+  'Chatbot / IA',
+  'Diseño digital',
+];
+
+const scopeLevels = ['Esencial', 'Intermedio', 'Avanzado'];
+const extras = [
+  'Contenido y SEO inicial',
+  'Integraciones externas',
+  'Mantenimiento / soporte',
+];
+
+export default function QuoteBuilder() {
+  const [projectType, setProjectType] = useState(0);
+  const [scopeLevel, setScopeLevel] = useState(0);
+  const [selectedExtras, setSelectedExtras] = useState<string[]>([]);
+  const [context, setContext] = useState('');
+
+  const emailHref = useMemo(() => {
+    const body = [
+      'Hola, quiero solicitar una propuesta para un proyecto digital.',
+      '',
+      `Tipo de proyecto: ${projectTypes[projectType]}`,
+      `Alcance aproximado: ${scopeLevels[scopeLevel]}`,
+      `Complementos: ${selectedExtras.length ? selectedExtras.join(', ') : 'Sin seleccionar'}`,
+      '',
+      'Contexto y objetivo:',
+      context.trim() || 'Pendiente de definir.',
+    ].join('\n');
+
+    return `mailto:sales@relnets.com?subject=${encodeURIComponent(
+      'Solicitud de propuesta RelNets',
+    )}&body=${encodeURIComponent(body)}`;
+  }, [projectType, scopeLevel, selectedExtras, context]);
+
+  function toggleExtra(extra: string) {
+    setSelectedExtras((current) =>
+      current.includes(extra)
+        ? current.filter((item) => item !== extra)
+        : [...current, extra],
+    );
+  }
+
+  function resetBuilder() {
+    setProjectType(0);
+    setScopeLevel(0);
+    setSelectedExtras([]);
+    setContext('');
+  }
+
+  return (
+    <div className={styles.quoteBuilder}>
+      <div className={styles.quoteSteps}>
+        <fieldset>
+          <legend>01 · ¿Qué necesitas?</legend>
+          <div className={styles.choiceGrid}>
+            {projectTypes.map((type, index) => (
+              <button
+                key={type}
+                type="button"
+                aria-pressed={projectType === index}
+                className={projectType === index ? styles.selected : ''}
+                onClick={() => setProjectType(index)}
+              >
+                {type}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>02 · Alcance aproximado</legend>
+          <div className={styles.levels}>
+            {scopeLevels.map((level, index) => (
+              <button
+                key={level}
+                type="button"
+                aria-pressed={scopeLevel === index}
+                className={scopeLevel === index ? styles.selected : ''}
+                onClick={() => setScopeLevel(index)}
+              >
+                {level}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>03 · ¿Qué más te sería útil?</legend>
+          {extras.map((extra) => (
+            <label className={styles.check} key={extra}>
+              <input
+                type="checkbox"
+                checked={selectedExtras.includes(extra)}
+                onChange={() => toggleExtra(extra)}
+              />
+              {extra}
+            </label>
+          ))}
+        </fieldset>
+
+        <div className={styles.contextField}>
+          <label htmlFor="project-context">04 · Cuéntanos brevemente sobre tu idea (opcional)</label>
+          <textarea
+            id="project-context"
+            value={context}
+            onChange={(event) => setContext(event.target.value)}
+            placeholder="¿Qué necesitas resolver o mejorar en tu negocio?"
+            rows={4}
+            maxLength={600}
+          />
+          <small>{context.length}/600 caracteres</small>
+        </div>
+      </div>
+
+      <aside className={styles.estimate} aria-live="polite">
+        <span>RESUMEN DE TU PROYECTO</span>
+        <strong>{projectTypes[projectType]}</strong>
+        <div className={styles.summaryLine}>
+          <span>Alcance</span>
+          <b>{scopeLevels[scopeLevel]}</b>
+        </div>
+        <div className={styles.summaryLine}>
+          <span>Complementos</span>
+          <b>{selectedExtras.length || 'Ninguno'}</b>
+        </div>
+        <p>
+          No se calcula un precio automático. Revisaremos objetivos, funcionalidades e
+          integraciones para preparar una propuesta clara y ajustada al proyecto.
+        </p>
+        <a href={emailHref}>Solicitar propuesta formal ↗</a>
+        <button className={styles.reset} type="button" onClick={resetBuilder}>
+          Reiniciar configurador
+        </button>
+      </aside>
+    </div>
+  );
+}

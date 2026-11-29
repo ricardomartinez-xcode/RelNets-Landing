@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   keywords: ['RelNets', 'diseño web', 'páginas web', 'sistemas de citas', 'automatización', 'sistemas administrativos', 'chatbots', 'inteligencia artificial', 'México'],
   manifest: '/manifest.webmanifest',
   icons: {
-    icon: [{ url: '/favicon.ico', type: 'image/x-icon' }, { url: '/relnets-mark.svg', type: 'image/svg+xml' }],
+    icon: [{ url: '/relnets-mark.svg', type: 'image/svg+xml' }, { url: '/favicon.ico', type: 'image/x-icon' }],
     apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
   },
   openGraph: {
@@ -31,8 +31,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#F5F8FD' },
-    { media: '(prefers-color-scheme: dark)', color: '#07142E' },
+    { media: '(prefers-color-scheme: light)', color: '#F8F8FF' },
+    { media: '(prefers-color-scheme: dark)', color: '#080B28' },
   ],
 };
 

@@ -110,7 +110,7 @@
   padding: 13px 18px;
   border-radius: 30px;
   color: #fff;
-  background: linear-gradient(110deg, #005ceb, #006fdf);
+  background: var(--brand-gradient);
   font-size: 12px;
   font-weight: 800;
   text-decoration: none;
@@ -194,7 +194,7 @@
 .check input {
   width: 16px;
   height: 16px;
-  accent-color: #005ceb;
+  accent-color: var(--accent);
 }
 
 .contextField textarea {
@@ -224,7 +224,7 @@
   gap: 16px;
   padding: 35px;
   color: #fff;
-  background: linear-gradient(160deg, #071c48, #005ceb);
+  background: linear-gradient(150deg, #080B28 0%, #253CF5 56%, #7938F6 100%);
 }
 
 .estimate > span {
@@ -266,7 +266,7 @@
 
 .estimate a {
   margin-top: 4px;
-  color: #005ceb;
+  color: var(--brand-blue);
   background: #fff;
 }
 

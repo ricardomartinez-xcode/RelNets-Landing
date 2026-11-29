@@ -69,10 +69,25 @@ test('system dark mode applies the same global surface tokens unless light is ex
   assert.match(globals, /:root \{/);
   assert.match(globals, /color-scheme: dark/);
   assert.match(globals, /:root\[data-theme='light'\]/);
-  assert.match(globals, /--surface: #0C1D3B/i);
-  assert.match(globals, /--surface-subtle: #0A1A35/i);
-  assert.match(globals, /--text: #F5F9FF/i);
-  assert.match(globals, /--accent: #1682FF/i);
+  assert.match(globals, /--surface: #10153A/i);
+  assert.match(globals, /--surface-subtle: #0D1232/i);
+  assert.match(globals, /--text: #F8F8FF/i);
+  assert.match(globals, /--accent: #5476FF/i);
   assert.match(globals, /--success: #22C55E/i);
   assert.match(globals, /--warning: #FFB020/i);
+});
+
+test('brand symbol, site palette and install icons follow the supplied cyan-blue-violet identity', () => {
+  const symbol = read('public/relnets-mark.svg');
+  const globals = read('app/globals.css');
+  const manifest = JSON.parse(read('public/manifest.webmanifest'));
+  assert.match(symbol, /#00C9F5/i);
+  assert.match(symbol, /#007BFF/i);
+  assert.match(symbol, /#253CF5/i);
+  assert.match(symbol, /#A329F5/i);
+  assert.match(globals, /--brand-gradient/);
+  assert.match(globals, /--app-bg: #080B28/i);
+  assert.ok(manifest.icons.some((icon) => icon.src === '/relnet-icon-512.png'));
+  assert.ok(manifest.icons.some((icon) => icon.purpose === 'maskable'));
+  assert.equal(manifest.name, 'RelNets');
 });

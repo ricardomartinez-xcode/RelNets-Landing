@@ -1,0 +1,4 @@
+import {ContactForm} from '@/components/commercial/ContactForm';
+import s from '@/components/commercial/commercial.module.css';
+export const metadata={title:'Contacto y cotizaciones | RelNets'};
+export default async function Page({searchParams}:{searchParams:Promise<{servicio?:string}>}){const p=await searchParams;return <main className={s.page}><span className={s.kicker}>Comienza aquí</span><h1>Cuéntanos tu proyecto.</h1><p className={s.lead}>Recibe una referencia para consultar el avance de tu solicitud. No se genera un precio automático ni un compromiso de contratación.</p><div className={s.panel}><ContactForm initialService={typeof p.servicio==='string'?p.servicio:''}/></div><p className={s.muted}>También puedes escribir directamente a <a href="mailto:sales@relnets.com">sales@relnets.com</a>.</p></main>}

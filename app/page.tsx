@@ -1,4 +1,6 @@
 import Image from 'next/image';
+import Link from 'next/link';
+import { services as catalog } from '@/lib/commercial';
 import { PublicAdSlot } from '@/components/monetization/PublicAdSlot';
 import styles from './page.module.css';
 import ServiceExplorer from '@/components/interactive/ServiceExplorer';
@@ -37,7 +39,7 @@ export default function Home() {
             <h1>Tecnología que <span>hace avanzar</span> tu negocio.</h1>
             <p className={styles.heroLead}>Diseñamos sitios web, sistemas y automatizaciones que simplifican tu operación, mejoran la experiencia de tus clientes y te ayudan a crecer.</p>
             <div className={styles.actions}>
-              <a className={styles.primary} href="#configurador">Cuéntanos tu proyecto <span aria-hidden="true">↗</span></a>
+              <Link className={styles.primary} href="/contacto">Cuéntanos tu proyecto <span aria-hidden="true">↗</span></Link>
               <a className={styles.secondary} href="#explorar">Explorar soluciones</a>
             </div>
             <div className={styles.heroProof}><span>Diseño centrado en las personas</span><i /> <span>Tecnología útil y escalable</span></div>
@@ -77,7 +79,7 @@ export default function Home() {
     <section className={styles.services} id="servicios">
       <div className={styles.shell}>
         <div className={styles.sectionHeading}><div><p className={styles.sectionTag}>LO QUE PODEMOS HACER</p><h2>Soluciones para cada etapa<br /><span>de tu negocio.</span></h2></div><p>Desde tu primera página web hasta sistemas que conectan toda tu operación. Empezamos por lo que necesitas y construimos a partir de ahí.</p></div>
-        <div className={styles.serviceGrid}>{services.map((service, index) => <article className={styles.serviceCard} key={service.number}><div className={styles.serviceTop}><span className={styles.serviceIcon}>{service.icon}</span><span className={styles.serviceNumber}>{service.number}</span></div><h3>{service.title}</h3><p>{service.text}</p><div className={styles.tags}>{service.tags.map(tag => <span key={tag}>{tag}</span>)}</div><QuoteLink index={index} label={`Configurar proyecto de ${service.title}`}>Configurar proyecto <b>↗</b></QuoteLink></article>)}</div>
+        <div className={styles.serviceGrid}>{services.map((service, index) => <article className={styles.serviceCard} key={service.number}><div className={styles.serviceTop}><span className={styles.serviceIcon}>{service.icon}</span><span className={styles.serviceNumber}>{service.number}</span></div><h3>{service.title}</h3><p>{service.text}</p><div className={styles.tags}>{service.tags.map(tag => <span key={tag}>{tag}</span>)}</div><Link href={`/servicios/${catalog[index].slug}`}>Conocer servicio <b>↗</b></Link></article>)}</div>
       </div>
     </section>
 
@@ -85,7 +87,7 @@ export default function Home() {
       <div className={styles.shell}>
         <div className={styles.sectionHeading}><div><p className={styles.sectionTag}>EJEMPLOS DE SOLUCIONES</p><h2>La tecnología debe sentirse<br /><span>simple desde el primer clic.</span></h2></div><p>Diseñamos experiencias para que tus clientes encuentren lo que buscan y tu equipo tenga más control de lo que sucede detrás.</p></div>
         <div className={styles.exampleGrid}>{examples.map((example, index) => <article className={styles.exampleCard} key={example.label}><div className={`${styles.exampleVisual} ${styles[example.className]}`}><div className={styles.exampleBrowser}><span /><span /><span /></div>{index === 0 ? <div className={styles.webMock}><b>Tu marca<br /><em>en línea.</em></b><i /><i /><span>Conoce más ↗</span></div> : index === 1 ? <div className={styles.calendarMock}><div><b>Agenda</b><small>Selecciona un horario</small></div><div className={styles.calendarDays}><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>9:00</span><span>10:30</span><span>12:00</span><span>15:00</span></div></div> : <div className={styles.workflowMock}><span>Solicitud recibida</span><b>↓</b><span>Proceso automático</span><b>↓</b><span>Confirmación enviada ✓</span></div>}</div><div className={styles.exampleText}><span>{example.label}</span><h3>{example.title}</h3><p>{example.text}</p></div></article>)}</div>
-        <p className={styles.disclaimer}>Representaciones conceptuales de tipos de proyectos; el alcance y las funciones se definen para cada cliente.</p>
+        <p className={styles.disclaimer}>Representaciones conceptuales de tipos de proyectos; el alcance y las funciones se definen para cada cliente.</p><Link className={styles.textLink} href="/proyectos">Ver portafolio de proyectos →</Link>
       </div>
     </section>
 
@@ -101,7 +103,7 @@ export default function Home() {
     </section>
 
     <section className={styles.pricing} id="cotizar">
-      <div className={styles.shell + ' ' + styles.pricingInner}><div><p className={styles.sectionTag}>PROPUESTA A TU MEDIDA</p><h2>El proyecto correcto empieza con <span>una buena conversación.</span></h2><p>Cada negocio tiene objetivos y procesos distintos. Revisamos lo que necesitas y preparamos una propuesta con alcance, entregables, tiempos y costos definidos antes de comenzar.</p><ul><li>Alcance y prioridades por escrito</li><li>Costos transparentes antes de iniciar</li><li>Opciones de soporte y evolución</li></ul><a className={styles.primary} href="#configurador">Solicitar una cotización <span>↗</span></a></div><div className={styles.quoteCard}><span className={styles.quoteMark}>“</span><p>Cuéntanos qué te gustaría mejorar. Nosotros te ayudamos a encontrar el camino digital más conveniente.</p><div><Image src="/relnets-mark.svg" alt="" width={38} height={38}/><span><b>RelNets</b><small>Soluciones digitales</small></span></div></div></div>
+      <div className={styles.shell + ' ' + styles.pricingInner}><div><p className={styles.sectionTag}>PROPUESTA A TU MEDIDA</p><h2>El proyecto correcto empieza con <span>una buena conversación.</span></h2><p>Cada negocio tiene objetivos y procesos distintos. Revisamos lo que necesitas y preparamos una propuesta con alcance, entregables, tiempos y costos definidos antes de comenzar.</p><ul><li>Alcance y prioridades por escrito</li><li>Costos transparentes antes de iniciar</li><li>Opciones de soporte y evolución</li></ul><Link className={styles.primary} href="/contacto">Solicitar una cotización <span>↗</span></Link></div><div className={styles.quoteCard}><span className={styles.quoteMark}>“</span><p>Cuéntanos qué te gustaría mejorar. Nosotros te ayudamos a encontrar el camino digital más conveniente.</p><div><Image src="/relnets-mark.svg" alt="" width={38} height={38}/><span><b>RelNets</b><small>Soluciones digitales</small></span></div></div></div>
     </section>
 
     <section className={styles.configurator} id="configurador"><div className={styles.shell}><div className={styles.sectionHeading}><div><p className={styles.sectionTag}>CONFIGURADOR INTERACTIVO</p><h2>Dale forma a tu proyecto<br /><span>desde la primera idea.</span></h2></div><p>Selecciona el tipo de solución, define el alcance y comparte el contexto. Con esa información prepararemos una propuesta clara y ajustada a tu negocio.</p></div><QuoteBuilder /></div></section>

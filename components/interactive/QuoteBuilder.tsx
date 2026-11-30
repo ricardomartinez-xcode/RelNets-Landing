@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import Link from 'next/link';
+import {services} from '@/lib/commercial';
 import styles from './interactive.module.css';
 
 const projectTypes = [
@@ -149,7 +151,7 @@ export default function QuoteBuilder() {
           No se calcula un precio automático. Revisaremos objetivos, funcionalidades e
           integraciones para preparar una propuesta clara y ajustada al proyecto.
         </p>
-        <a href={emailHref}>Solicitar propuesta formal por correo ↗</a>
+        <Link href={`/contacto?servicio=${services[projectType].slug}`} onClick={()=>{try{sessionStorage.setItem('relnets-quote-draft',body)}catch{}}}>Registrar solicitud en RelNets ↗</Link><a href={emailHref}>Solicitar propuesta formal por correo ↗</a>
         <button type="button" className={styles.copyButton} onClick={copySummary}>Copiar resumen del proyecto</button>
         <p role="status">{copyStatus}</p>
         <details className={styles.summaryDetails}><summary>Ver texto para enviar manualmente</summary><textarea readOnly value={body} aria-label="Resumen del proyecto" rows={7}/><p>Correo: <a className={styles.emailText} href="mailto:sales@relnets.com">sales@relnets.com</a></p></details>

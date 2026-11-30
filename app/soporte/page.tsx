@@ -1,0 +1,4 @@
+import Link from 'next/link';
+import s from '@/components/commercial/commercial.module.css';
+export const metadata={title:'Centro de ayuda | RelNets'};
+export default function Page(){return <main className={s.page}><span className={s.kicker}>Centro de ayuda</span><h1>¿Cómo podemos ayudarte?</h1><div className={s.grid}><article className={s.card}><h2>Preguntas frecuentes</h2><p>Conoce servicios, cotizaciones y procesos.</p><Link className={s.secondary} href="/FAQs">Ver respuestas</Link></article><article className={s.card}><h2>Seguimiento de solicitudes</h2><p>Consulta el estado de tu proyecto con tu referencia y clave.</p><Link className={s.secondary} href="/seguimiento">Consultar estado</Link></article><article className={s.card}><h2>Contacto</h2><p>Solicita orientación comercial o describe una nueva necesidad.</p><Link className={s.secondary} href="/contacto">Contactar</Link></article></div></main>}

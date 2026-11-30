@@ -7,10 +7,10 @@ import { ThemeControl } from '../theme/ThemeControl';
 import styles from './PublicShell.module.css';
 
 const links = [
-  ['/#servicios', 'Servicios'],
-  ['/#proyectos', 'Soluciones'],
-  ['/#proceso', 'Proceso'],
-  ['/FAQs', 'Preguntas frecuentes'],
+  ['/servicios', 'Servicios'],
+  ['/proyectos', 'Proyectos'],
+  ['/seguimiento', 'Seguimiento'],
+  ['/soporte', 'Ayuda'],
 ] as const;
 
 export function PublicNav() {
@@ -37,7 +37,7 @@ export function PublicNav() {
       {links.map(([href, label]) => <Link key={href} href={href} aria-current={pathname === href ? 'page' : undefined} onClick={() => setOpen(false)}>{label}</Link>)}
       <a href="https://app.relnets.com" className={styles.portal} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>Portal de clientes <span aria-hidden="true">↗</span></a>
       <ThemeControl />
-      <Link className={styles.primary} href="/#configurador" onClick={() => setOpen(false)}>Cotizar proyecto <span aria-hidden="true">↗</span></Link>
+      <Link className={styles.primary} href="/contacto" onClick={() => setOpen(false)}>Cotizar proyecto <span aria-hidden="true">↗</span></Link>
     </nav>
   </div>;
 }

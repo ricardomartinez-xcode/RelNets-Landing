@@ -1,0 +1,5 @@
+# RelNets commercial API
+Separate Cloudflare Worker and D1 database. The landing is deployed through its existing Vercel Git integration.
+The API fails closed until two independent secrets are configured in Cloudflare Workers: ADMIN_TOKEN and RATE_SECRET. Generate separate random values (at least 32 bytes), store the administrative value in a password manager, and never commit values to Git. Set secrets through the Cloudflare dashboard or the Wrangler interactive secret prompt.
+The administrator enters the ADMIN_TOKEN at /gestion-comercial; it is kept only in browser memory. Customers receive an independent random tracking key, stored hashed in D1. The public API does not expose client contact details.
+No customer email notifications, automatic payments or document uploads are enabled. Determine retention and deletion policy before accepting real submissions. Rate limits use hashed IP buckets and expired buckets are purged daily. Keep backups according to the business retention policy. The administrator must not place confidential material in the customer-visible note.

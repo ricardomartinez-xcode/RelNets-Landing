@@ -4,10 +4,10 @@ import { readFileSync } from 'node:fs';
 
 const read = (path) => readFileSync(path, 'utf8');
 
-test('public layout resolves the dark-first brand theme before public content renders', () => {
+test('public layout resolves the system-aware brand theme before public content renders', () => {
   const layout = read('app/layout.tsx');
-  assert.match(layout, /localStorage\.getItem\('relnet-theme'\)\|\|'dark'/);
-  assert.match(layout, /m==='light'\?'light':'dark'/);
+  assert.match(layout, /localStorage\.getItem\('relnet-theme'\)\|\|'system'/);
+  assert.ok(layout.includes("matchMedia('(prefers-color-scheme: dark)')"));
   assert.match(layout, /dataset\.theme/);
   assert.match(layout, /suppressHydrationWarning/);
 });

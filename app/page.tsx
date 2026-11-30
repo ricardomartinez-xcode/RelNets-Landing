@@ -3,6 +3,7 @@ import { PublicAdSlot } from '@/components/monetization/PublicAdSlot';
 import styles from './page.module.css';
 import ServiceExplorer from '@/components/interactive/ServiceExplorer';
 import QuoteBuilder from '@/components/interactive/QuoteBuilder';
+import QuoteLink from '@/components/interactive/QuoteLink';
 
 const CONTACT = 'mailto:sales@relnets.com?subject=Quiero%20un%20proyecto%20digital';
 const services = [
@@ -32,25 +33,25 @@ export default function Home() {
         <div className={styles.heroTopline}><span className={styles.pulse} /> SOLUCIONES DIGITALES PARA NEGOCIOS EN MÉXICO</div>
         <div className={styles.heroGrid}>
           <div className={styles.heroCopy}>
-            <p className={styles.eyebrow}>Tu idea merece una solución bien hecha.</p>
-            <h1>Hacemos que tu negocio <span>funcione mejor</span> con tecnología.</h1>
+            <p className={styles.eyebrow}>Ingeniería de software · Diseño · Automatización</p>
+            <h1>Tecnología que <span>hace avanzar</span> tu negocio.</h1>
             <p className={styles.heroLead}>Diseñamos sitios web, sistemas y automatizaciones que simplifican tu operación, mejoran la experiencia de tus clientes y te ayudan a crecer.</p>
             <div className={styles.actions}>
-              <a className={styles.primary} href={CONTACT}>Cuéntanos tu proyecto <span aria-hidden="true">↗</span></a>
-              <a className={styles.secondary} href="#servicios">Explorar soluciones</a>
+              <a className={styles.primary} href="#configurador">Cuéntanos tu proyecto <span aria-hidden="true">↗</span></a>
+              <a className={styles.secondary} href="#explorar">Explorar soluciones</a>
             </div>
             <div className={styles.heroProof}><span>Diseño centrado en las personas</span><i /> <span>Tecnología útil y escalable</span></div>
           </div>
-          <div className={styles.heroVisual} aria-label="Ilustración de soluciones digitales conectadas">
+          <div className={styles.heroVisual} aria-label="Accesos rápidos a soluciones digitales">
             <div className={styles.visualHalo} />
             <div className={styles.visualCard}>
-              <div className={styles.visualHeader}><span className={styles.windowDots}><i /><i /><i /></span><span>relnets.com / soluciones</span><span className={styles.live}>● En línea</span></div>
+              <div className={styles.visualHeader}><span className={styles.windowDots}><i /><i /><i /></span><span>relnets.com / soluciones</span><span className={styles.live}>Explora</span></div>
               <div className={styles.visualBody}>
                 <div className={styles.visualBrand}><Image src="/relnets-mark.svg" alt="" width={46} height={46} /><div><strong>RelNets</strong><small>Ideas conectadas con resultados</small></div></div>
-                <div className={styles.visualHeadline}>Tu negocio,<br /><b>en movimiento.</b></div>
-                <div className={styles.visualBars}><i /><i /><i /></div>
-                <div className={styles.visualTiles}><span>Web</span><span>Agenda</span><span>Automatización</span></div>
-                <div className={styles.visualAction}>Solicitar información <b>↗</b></div>
+                <div className={styles.visualHeadline}>¿Qué necesitas<br /><b>resolver hoy?</b></div>
+                <p className={styles.visualIntro}>Elige una solución y configura tu proyecto.</p>
+                <div className={styles.visualTiles}><QuoteLink index={0}>Sitios web <b>↗</b></QuoteLink><QuoteLink index={1}>Citas <b>↗</b></QuoteLink><QuoteLink index={2}>Automatización <b>↗</b></QuoteLink><QuoteLink index={3}>Sistemas <b>↗</b></QuoteLink><QuoteLink index={4}>Inteligencia artificial <b>↗</b></QuoteLink><QuoteLink index={5}>Diseño digital <b>↗</b></QuoteLink></div>
+                <a className={styles.visualAction} href="#explorar">Ver todas las soluciones <b>↗</b></a>
               </div>
             </div>
             <div className={`${styles.floatCard} ${styles.floatOne}`}><span className={styles.floatIcon}>✓</span><div><b>Procesos más simples</b><small>Menos trabajo manual</small></div></div>
@@ -76,7 +77,7 @@ export default function Home() {
     <section className={styles.services} id="servicios">
       <div className={styles.shell}>
         <div className={styles.sectionHeading}><div><p className={styles.sectionTag}>LO QUE PODEMOS HACER</p><h2>Soluciones para cada etapa<br /><span>de tu negocio.</span></h2></div><p>Desde tu primera página web hasta sistemas que conectan toda tu operación. Empezamos por lo que necesitas y construimos a partir de ahí.</p></div>
-        <div className={styles.serviceGrid}>{services.map((service) => <article className={styles.serviceCard} key={service.number}><div className={styles.serviceTop}><span className={styles.serviceIcon}>{service.icon}</span><span className={styles.serviceNumber}>{service.number}</span></div><h3>{service.title}</h3><p>{service.text}</p><div className={styles.tags}>{service.tags.map(tag => <span key={tag}>{tag}</span>)}</div><a href={CONTACT} aria-label={`Solicitar información sobre ${service.title}`}>Hablemos de esto <b>↗</b></a></article>)}</div>
+        <div className={styles.serviceGrid}>{services.map((service, index) => <article className={styles.serviceCard} key={service.number}><div className={styles.serviceTop}><span className={styles.serviceIcon}>{service.icon}</span><span className={styles.serviceNumber}>{service.number}</span></div><h3>{service.title}</h3><p>{service.text}</p><div className={styles.tags}>{service.tags.map(tag => <span key={tag}>{tag}</span>)}</div><QuoteLink index={index} label={`Configurar proyecto de ${service.title}`}>Configurar proyecto <b>↗</b></QuoteLink></article>)}</div>
       </div>
     </section>
 
@@ -96,11 +97,11 @@ export default function Home() {
     </section>
 
     <section className={styles.audience}>
-      <div className={styles.shell + ' ' + styles.audienceGrid}><div><p className={styles.sectionTag}>HECHO PARA AVANZAR</p><h2>Tu negocio es único.<br /><span>Tu solución también.</span></h2><p>Trabajamos con emprendedores, profesionales y equipos que quieren mejorar cómo se presentan, atienden y operan.</p><a className={styles.textLink} href={CONTACT}>Cuéntanos qué necesitas <b>↗</b></a></div><div className={styles.audienceList}><div><b>01</b><span>Emprendimientos y pequeñas empresas</span><i>↗</i></div><div><b>02</b><span>Consultorios y profesionales independientes</span><i>↗</i></div><div><b>03</b><span>Comercios y servicios locales</span><i>↗</i></div><div><b>04</b><span>Equipos que necesitan procesos a medida</span><i>↗</i></div></div></div>
+      <div className={styles.shell + ' ' + styles.audienceGrid}><div><p className={styles.sectionTag}>HECHO PARA AVANZAR</p><h2>Tu negocio es único.<br /><span>Tu solución también.</span></h2><p>Trabajamos con emprendedores, profesionales y equipos que quieren mejorar cómo se presentan, atienden y operan.</p><a className={styles.textLink} href="#configurador">Cuéntanos qué necesitas <b>↗</b></a></div><div className={styles.audienceList}><div><b>01</b><span>Emprendimientos y pequeñas empresas</span><i>↗</i></div><div><b>02</b><span>Consultorios y profesionales independientes</span><i>↗</i></div><div><b>03</b><span>Comercios y servicios locales</span><i>↗</i></div><div><b>04</b><span>Equipos que necesitan procesos a medida</span><i>↗</i></div></div></div>
     </section>
 
     <section className={styles.pricing} id="cotizar">
-      <div className={styles.shell + ' ' + styles.pricingInner}><div><p className={styles.sectionTag}>PROPUESTA A TU MEDIDA</p><h2>El proyecto correcto empieza con <span>una buena conversación.</span></h2><p>Cada negocio tiene objetivos y procesos distintos. Revisamos lo que necesitas y preparamos una propuesta con alcance, entregables, tiempos y costos definidos antes de comenzar.</p><ul><li>Alcance y prioridades por escrito</li><li>Costos transparentes antes de iniciar</li><li>Opciones de soporte y evolución</li></ul><a className={styles.primary} href={CONTACT}>Solicitar una cotización <span>↗</span></a></div><div className={styles.quoteCard}><span className={styles.quoteMark}>“</span><p>Cuéntanos qué te gustaría mejorar. Nosotros te ayudamos a encontrar el camino digital más conveniente.</p><div><Image src="/relnets-mark.svg" alt="" width={38} height={38}/><span><b>RelNets</b><small>Soluciones digitales</small></span></div></div></div>
+      <div className={styles.shell + ' ' + styles.pricingInner}><div><p className={styles.sectionTag}>PROPUESTA A TU MEDIDA</p><h2>El proyecto correcto empieza con <span>una buena conversación.</span></h2><p>Cada negocio tiene objetivos y procesos distintos. Revisamos lo que necesitas y preparamos una propuesta con alcance, entregables, tiempos y costos definidos antes de comenzar.</p><ul><li>Alcance y prioridades por escrito</li><li>Costos transparentes antes de iniciar</li><li>Opciones de soporte y evolución</li></ul><a className={styles.primary} href="#configurador">Solicitar una cotización <span>↗</span></a></div><div className={styles.quoteCard}><span className={styles.quoteMark}>“</span><p>Cuéntanos qué te gustaría mejorar. Nosotros te ayudamos a encontrar el camino digital más conveniente.</p><div><Image src="/relnets-mark.svg" alt="" width={38} height={38}/><span><b>RelNets</b><small>Soluciones digitales</small></span></div></div></div>
     </section>
 
     <section className={styles.configurator} id="configurador"><div className={styles.shell}><div className={styles.sectionHeading}><div><p className={styles.sectionTag}>CONFIGURADOR INTERACTIVO</p><h2>Dale forma a tu proyecto<br /><span>desde la primera idea.</span></h2></div><p>Selecciona el tipo de solución, define el alcance y comparte el contexto. Con esa información prepararemos una propuesta clara y ajustada a tu negocio.</p></div><QuoteBuilder /></div></section>

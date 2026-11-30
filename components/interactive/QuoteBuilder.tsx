@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import styles from './interactive.module.css';
 
 const projectTypes = [
@@ -25,8 +25,16 @@ export default function QuoteBuilder() {
   const [selectedExtras, setSelectedExtras] = useState<string[]>([]);
   const [context, setContext] = useState('');
 
-  const emailHref = useMemo(() => {
-    const body = [
+  const [copyStatus, setCopyStatus] = useState('');
+  useEffect(() => {
+    const selectService = (event: Event) => {
+      const index = (event as CustomEvent<unknown>).detail;
+      if (typeof index === 'number' && Number.isInteger(index) && index >= 0 && index < projectTypes.length) setProjectType(index);
+    };
+    window.addEventListener('relnets:quote-service', selectService);
+    return () => window.removeEventListener('relnets:quote-service', selectService);
+  }, []);
+  const body = useMemo(() => [
       'Hola, quiero solicitar una propuesta para un proyecto digital.',
       '',
       `Tipo de proyecto: ${projectTypes[projectType]}`,
@@ -35,12 +43,15 @@ export default function QuoteBuilder() {
       '',
       'Contexto y objetivo:',
       context.trim() || 'Pendiente de definir.',
-    ].join('\n');
+    ].join('\n'), [projectType, scopeLevel, selectedExtras, context]);
 
-    return `mailto:sales@relnets.com?subject=${encodeURIComponent(
+  const emailHref = `mailto:sales@relnets.com?subject=${encodeURIComponent(
       'Solicitud de propuesta RelNets',
     )}&body=${encodeURIComponent(body)}`;
-  }, [projectType, scopeLevel, selectedExtras, context]);
+  async function copySummary() {
+    try { await navigator.clipboard.writeText(body); setCopyStatus('Resumen copiado.'); }
+    catch { setCopyStatus('No se pudo copiar automáticamente. Selecciona y copia el resumen disponible debajo.'); }
+  }
 
   function toggleExtra(extra: string) {
     setSelectedExtras((current) =>
@@ -55,6 +66,7 @@ export default function QuoteBuilder() {
     setScopeLevel(0);
     setSelectedExtras([]);
     setContext('');
+    setCopyStatus('');
   }
 
   return (
@@ -137,7 +149,10 @@ export default function QuoteBuilder() {
           No se calcula un precio automático. Revisaremos objetivos, funcionalidades e
           integraciones para preparar una propuesta clara y ajustada al proyecto.
         </p>
-        <a href={emailHref}>Solicitar propuesta formal ↗</a>
+        <a href={emailHref}>Solicitar propuesta formal por correo ↗</a>
+        <button type="button" className={styles.copyButton} onClick={copySummary}>Copiar resumen del proyecto</button>
+        <p role="status">{copyStatus}</p>
+        <details className={styles.summaryDetails}><summary>Ver texto para enviar manualmente</summary><textarea readOnly value={body} aria-label="Resumen del proyecto" rows={7}/><p>Correo: <a className={styles.emailText} href="mailto:sales@relnets.com">sales@relnets.com</a></p></details>
         <button className={styles.reset} type="button" onClick={resetBuilder}>
           Reiniciar configurador
         </button>

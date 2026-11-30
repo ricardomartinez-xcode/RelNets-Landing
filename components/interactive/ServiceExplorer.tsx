@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import QuoteLink from './QuoteLink';
 import styles from './interactive.module.css';
 
 type Service = {
@@ -75,12 +76,6 @@ export default function ServiceExplorer() {
     event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]')[nextIndex]?.focus();
   }
 
-  const contactUrl = `mailto:sales@relnets.com?subject=${encodeURIComponent(
-    `Quiero información: ${selected.name}`,
-  )}&body=${encodeURIComponent(
-    `Me interesa: ${selected.name}.\n\nQuiero conocer opciones y cotización.`,
-  )}`;
-
   return (
     <div className={styles.explorer}>
       <div
@@ -125,7 +120,7 @@ export default function ServiceExplorer() {
           <h3>{selected.headline}</h3>
           <p>{selected.description}</p>
           <blockquote>{selected.benefit}</blockquote>
-          <a href={contactUrl}>Explorar esta solución ↗</a>
+          <QuoteLink index={active}>Configurar esta solución ↗</QuoteLink>
         </div>
       </div>
     </div>

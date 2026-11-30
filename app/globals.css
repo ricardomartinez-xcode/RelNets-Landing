@@ -119,3 +119,9 @@ img, picture, video, canvas, svg { display: block; max-width: 100%; }
     scroll-behavior: auto !important;
   }
 }
+
+/* Preserve the cyan/blue/violet mark, with a deeper accessible action gradient. */
+:root{--action-gradient:linear-gradient(120deg,#1747c9,#5131c8 75%,#7425b9);--accent:#91A7FF;--focus:#8DA5FF}
+:root[data-theme='light']{--app-bg:#F6F8FC;--surface-raised:#F0F4FC;--surface-subtle:#EDF2FA;--surface-strong:#E1E9F6;--text:#17243B;--text-muted:#46566F;--text-faint:#596981;--border:#D9E2F0;--border-strong:#B7C6DD;--accent:#244BC6;--accent-soft:#E7EEFF;--focus:#345CD1}
+html{scroll-padding-top:92px}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}

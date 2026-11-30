@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { PublicShell } from '@/components/public/PublicShell';
 import './globals.css';
 
-const themeInitScript = `(function(){try{var m=localStorage.getItem('relnet-theme')||'dark';var t=m==='light'?'light':'dark';var r=document.documentElement;r.dataset.theme=t;r.dataset.themeMode=m;}catch(e){var r=document.documentElement;r.dataset.theme='dark';r.dataset.themeMode='dark';}})();`;
+const themeInitScript = `(function(){try{var m=localStorage.getItem('relnet-theme')||'system';if(m!=='light'&&m!=='dark')m='system';var t=m==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):m;var r=document.documentElement;r.dataset.theme=t;r.dataset.themeMode=m;}catch(e){var r=document.documentElement;r.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';r.dataset.themeMode='system';}})();`;
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://relnets.com'),

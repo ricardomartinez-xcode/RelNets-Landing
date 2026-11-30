@@ -341,3 +341,17 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+.tabs button{font-size:13px;min-height:58px}
+.tabs .activeTab{box-shadow:inset 0 -3px var(--accent)}
+.detail a,.estimate a{background:var(--action-gradient);font-size:14px;min-height:46px;border-radius:10px;align-items:center}
+.detail blockquote,.quoteSteps legend,.contextField>label,.choiceGrid button,.levels button,.check,.summaryLine,.estimate p{font-size:14px}
+.contextField textarea{font-size:16px}
+.estimate{background:linear-gradient(145deg,#162951,#293F85 65%,#513198)}
+.estimate a{background:#fff;color:#244BC6}
+.copyButton{min-height:46px;border:1px solid #BDCFFF;border-radius:10px;background:transparent;color:white;font-size:14px;font-weight:700;cursor:pointer}
+.summaryDetails{font-size:13px}
+.summaryDetails summary{cursor:pointer;padding:8px 0}
+.summaryDetails textarea{width:100%;font-size:14px;padding:10px;border-radius:8px;resize:vertical;color:var(--text);background:var(--surface)}
+.summaryDetails .emailText{display:inline;padding:0;background:none;color:#fff;text-decoration:underline;font-size:13px}
+@media(max-width:600px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs button{grid-template-columns:auto 1fr;min-height:58px;font-size:13px;padding:10px}.choiceGrid button,.levels button{font-size:13px}.quoteSteps,.estimate{padding:20px}.detail{padding:22px}}

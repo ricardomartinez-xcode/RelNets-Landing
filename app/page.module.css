@@ -3,3 +3,43 @@
 @media(max-width:720px){.shell{width:calc(100% - 36px)}.hero{padding-top:25px}.heroGrid{grid-template-columns:1fr;min-height:auto;padding:38px 0 28px}.heroCopy h1{max-width:600px;font-size:clamp(44px,12vw,62px)}.heroLead{font-size:15px}.heroVisual{min-height:390px;margin-top:5px}.visualCard{width:min(88%,420px)}.visualHalo{width:350px;height:350px}.floatOne{top:12%;right:-1%}.floatTwo{bottom:12%;left:-1%}.heroFoot{gap:10px;min-height:55px;font-size:7px;letter-spacing:.08em}.intro,.services,.showcase,.process,.audience,.pricing{padding:75px 0}.introGrid{grid-template-columns:1fr;gap:22px}.intro h2,.sectionHeading h2,.audience h2,.pricing h2,.finalCta h2{font-size:clamp(34px,9vw,45px)}.sectionHeading{display:block;margin-bottom:30px}.sectionHeading>p{margin-top:18px}.serviceGrid{grid-template-columns:1fr;gap:12px}.serviceCard{min-height:auto}.serviceCard>p{min-height:0}.exampleGrid{grid-template-columns:1fr}.exampleVisual{height:225px}.steps{grid-template-columns:1fr 1fr}.step{padding:22px 14px 22px 0}.step+.step{padding-left:14px}.step:nth-child(3){border-left:0;padding-left:0;border-top:1px solid var(--border)}.step:nth-child(4){border-top:1px solid var(--border)}.step h3{margin-top:18px}.audienceGrid{grid-template-columns:1fr;gap:35px}.pricingInner{grid-template-columns:1fr;gap:35px}.quoteCard{padding:27px}.adBand>.shell{align-items:flex-start;flex-direction:column;padding:10px 0}.finalCta{padding:76px 0 84px}}
 @media(max-width:420px){.shell{width:calc(100% - 28px)}.heroProof{align-items:flex-start;flex-direction:column;gap:7px}.heroProof i{display:none}.heroVisual{min-height:350px}.visualCard{width:92%}.visualBody{padding:22px}.floatCard{padding:10px}.floatOne{right:-4%}.floatTwo{left:-4%}.heroFoot{gap:7px;font-size:6px}.actions{align-items:stretch;flex-direction:column}.primary,.secondary{width:100%}.steps{grid-template-columns:1fr}.step,.step+.step,.step:nth-child(3){padding:20px 0;border-left:0;border-top:1px solid var(--border)}.step:first-child{border-top:0}.audienceList span{font-size:12px}}
 .interactiveSolutions{padding:82px 0;background:var(--surface-subtle)}.configurator{padding:100px 0;background:var(--surface)}@media(max-width:720px){.interactiveSolutions,.configurator{padding:70px 0}}
+
+/* Commercial layout refresh: clearer hierarchy, larger text and real quick actions. */
+.shell{width:min(1240px,calc(100% - 56px))}
+.hero{padding-top:42px;background:radial-gradient(ellipse at 78% 42%,rgba(0,123,255,.10),transparent 48%),var(--app-bg)}
+.heroGrid{min-height:490px;gap:48px;padding:35px 0 48px}
+.heroCopy h1{font-size:clamp(44px,5.5vw,74px);line-height:1.06;letter-spacing:-.052em}
+.heroLead{font-size:18px;line-height:1.7}
+.primary,.secondary{border-radius:12px;font-size:15px;min-height:52px}
+.primary{background:var(--action-gradient)}
+.heroTopline,.sectionTag{font-size:12px;letter-spacing:.105em}
+.heroProof{font-size:13px;flex-wrap:wrap}
+.heroVisual{min-height:440px}
+.visualCard{width:min(100%,490px);transform:none;border-radius:24px;box-shadow:var(--shadow)}
+.visualBody{padding:30px}
+.visualHeader{font-size:12px}
+.visualHeadline{margin:25px 0 10px;font-size:clamp(28px,3vw,37px)}
+.visualIntro{color:var(--text-muted);font-size:14px;line-height:1.5;margin:0 0 20px}
+.visualTiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:0}
+.visualTiles a{display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:52px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);font-size:13px;font-weight:650}
+.visualTiles a b{color:var(--accent)}
+.visualTiles a:hover{border-color:var(--accent);background:var(--accent-soft)}
+.visualAction{font-size:13px;background:var(--action-gradient);min-height:46px}
+.floatCard,.visualOrb{display:none}
+.heroFoot{font-size:11px;flex-wrap:wrap}
+.intro,.services,.showcase,.process,.audience,.pricing,.configurator,.interactiveSolutions{padding-block:clamp(54px,7vw,90px)}
+.sectionHeading{margin-bottom:32px}
+.sectionHeading>p,.intro p:not(.sectionTag),.audienceGrid>div:first-child>p:not(.sectionTag),.pricingInner>div:first-child>p:not(.sectionTag){font-size:16px;line-height:1.7}
+.serviceGrid,.exampleGrid{gap:20px}
+.serviceCard{display:flex;flex-direction:column;padding:24px;border-radius:18px;min-height:0}
+.serviceCard h3,.exampleText h3,.step h3{font-size:20px;line-height:1.3}
+.serviceCard>p,.exampleText p,.step p{font-size:15px;line-height:1.65;min-height:0}
+.tags span{font-size:12px}
+.serviceCard>a{margin-top:auto;font-size:14px;min-height:48px}
+.exampleText>span,.serviceNumber,.disclaimer,.step>span{font-size:12px}
+.audienceList span,.pricing li,.finalCta .shell>p:not(.sectionTag){font-size:15px}
+.textLink{font-size:15px;min-height:44px}
+.finalCta{padding-block:clamp(60px,8vw,100px)}
+@media(max-width:900px){.heroGrid{gap:26px}.visualBody{padding:22px}.heroCopy h1{font-size:clamp(38px,5.5vw,56px)}}
+@media(max-width:720px){.shell{width:calc(100% - 36px)}.hero{padding-top:24px}.heroGrid{grid-template-columns:1fr;min-height:0;padding:28px 0}.heroCopy h1{font-size:clamp(38px,10vw,56px)}.heroLead{font-size:16px}.heroVisual{min-height:0;margin-top:8px}.visualCard{width:100%}.visualHalo{display:none}.heroFoot{gap:10px;font-size:9px;letter-spacing:0;min-height:56px}.serviceCard{padding:22px}.steps{gap:0}.sectionHeading>p{font-size:15px}.visualTiles a{font-size:13px}}
+@media(max-width:420px){.shell{width:calc(100% - 32px)}.visualBody{padding:18px}.visualTiles a{padding:9px;font-size:12px}.heroTopline{font-size:10px}.heroProof{font-size:12px}.heroFoot{font-size:9px}}

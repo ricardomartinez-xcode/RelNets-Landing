@@ -1,3 +1,4 @@
+import {authMode, authorizeOidc} from './auth.js';
 const services = ['web','citas','automatizacion','sistemas','ia','diseno','otro'];
 const states = ['recibida','revision','propuesta','aceptada','cerrada'];
 const origins = new Set(['https://relnets.com','https://www.relnets.com']);
@@ -36,8 +37,10 @@ const worker = {
   if(!origins.has(origin)) return send({error:'Origen no autorizado'},403);
   if(req.method==='OPTIONS')return new Response(null,{status:204,headers:{'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type, Authorization','Access-Control-Max-Age':'600','Vary':'Origin'}});
   if(req.method!=='POST')return send({error:'Método no permitido'},405);
-  if(path==='/health')return send({ready:Boolean(env.ADMIN_TOKEN&&env.RATE_SECRET)});
-  if(!env.ADMIN_TOKEN||!env.RATE_SECRET)return send({error:'Servicio no disponible'},503);
+  const mode=authMode(env);
+  const ready=Boolean(mode!=='disabled'&&env.RATE_SECRET);
+  if(path==='/health')return send({ready,authMode:mode});
+  if(!ready)return send({error:'Servicio no disponible'},503);
   try{
    if(path==='/requests'){
     if(await limited(env,req,'create',8))return send({error:'Demasiadas solicitudes. Intenta más tarde.'},429);
@@ -56,7 +59,8 @@ const worker = {
    }
    if(path.startsWith('/admin/')){
     if(await limited(env,req,'admin',120))return send({error:'Demasiados intentos.'},429);
-    if(!equal(req.headers.get('Authorization'),'Bearer '+env.ADMIN_TOKEN))return send({error:'Acceso no autorizado'},401);
+    const authorized=mode==='keycloak'?await authorizeOidc(req.headers.get('Authorization')):equal(req.headers.get('Authorization'),'Bearer '+env.ADMIN_TOKEN);
+    if(!authorized)return send({error:'Acceso no autorizado'},401);
     const b=await body(req);
     if(path==='/admin/list'){
      const offset=Number.isInteger(b.offset)&&b.offset>=0?Math.min(b.offset,100000):0;

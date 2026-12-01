@@ -1,5 +1,22 @@
-# RelNets commercial API
-Separate Cloudflare Worker and D1 database. The landing is deployed through its existing Vercel Git integration.
-The API fails closed until two independent secrets are configured in Cloudflare Workers: ADMIN_TOKEN and RATE_SECRET. Generate separate random values (at least 32 bytes), store the administrative value in a password manager, and never commit values to Git. Set secrets through the Cloudflare dashboard or the Wrangler interactive secret prompt.
-The administrator enters the ADMIN_TOKEN at /gestion-comercial; it is kept only in browser memory. Customers receive an independent random tracking key, stored hashed in D1. The public API does not expose client contact details.
-No customer email notifications, automatic payments or document uploads are enabled. Determine retention and deletion policy before accepting real submissions. Rate limits use hashed IP buckets and expired buckets are purged daily. Keep backups according to the business retention policy. The administrator must not place confidential material in the customer-visible note.
+# API comercial de RelNets
+Cloudflare Worker con base de datos D1 separada. El sitio público se publica en Vercel.
+
+## Estado y activación
+La API falla de forma cerrada si no se configura RATE_SECRET y un modo administrativo válido. Sin activación, el formulario conserva el correo como alternativa.
+Modo transitorio: ADMIN_TOKEN y RATE_SECRET, independientes y aleatorios, al menos 32 bytes. Configurarlos mediante la sección Secrets del Worker o la entrada interactiva de Wrangler. Custodiar sus valores en el Vault autorizado; no incluirlos en el código, variables NEXT_PUBLIC, archivos de texto o registros.
+
+## Modo Keycloak (preferido)
+Crear un realm nuevo y separado, relnets-commercial, en https://sso.relnets.com. No modificar master ni los realms de otros servicios.
+1. Crear el cliente OIDC público relnets-commercial-web: Standard Flow habilitado, PKCE S256 obligatorio, Direct Access Grants e Implicit Flow deshabilitados, Client Authentication deshabilitada. Redirect URI exacta y post-logout redirect URI: https://relnets.com/gestion-comercial. Web Origins: https://relnets.com. Sin comodines.
+2. Crear el cliente relnets-commercial-api, sin flujos de autenticación interactivos, y el rol de cliente commercial-admin. Asignar el rol únicamente a administradores autorizados.
+3. Añadir al cliente web un mapper Audience explícito que incluya relnets-commercial-api en access tokens, y asegurar que el scope de roles emita resource_access.relnets-commercial-api.roles. Desactivar Full Scope Allowed y limitar los roles permitidos a los necesarios.
+4. Configurar tokens de acceso de cinco minutos, firma RS256 y requerir MFA para los administradores según política.
+5. Confirmar issuer, JWKS y cliente. Añadir la variable no secreta OIDC_ISSUER=https://sso.relnets.com/realms/relnets-commercial al Worker; conservar RATE_SECRET como secreto. Registrar la variable en el bloque vars de la configuración de despliegue tras la comprobación del realm para que futuros deploys no reviertan el modo.
+6. Desplegar el Worker. El modo Keycloak prevalece sobre ADMIN_TOKEN: el token administrativo anterior deja de ser aceptado. Retirarlo solo después de confirmar el nuevo acceso.
+7. Probar desde /gestion-comercial con una cuenta autorizada y otra sin rol. Verificar rechazo de tokens caducados, con audiencia incorrecta y de otros realms. El frontend utiliza el adaptador oficial Keycloak y guarda los tokens únicamente en memoria.
+
+## Verificación
+POST /health con Origin https://relnets.com y cuerpo JSON {}. Debe devolver ready:true y authMode:keycloak cuando esté configurado. Esta comprobación confirma configuración local, no que Keycloak permita iniciar sesión; validar el flujo completo por separado.
+Ejecutar npm test, npm run lint y npm run build desde la raíz antes de publicar. Para desplegar la API, usar Wrangler con --config commercial-worker/wrangler.jsonc.
+
+No hay notificaciones automáticas, pagos ni carga de documentos. Definir retención, eliminación y copias de seguridad antes de recibir datos reales. No introducir material confidencial en mensajes visibles al cliente.

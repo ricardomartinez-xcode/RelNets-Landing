@@ -3,7 +3,7 @@ import { initOpenNextCloudflareForDev } from '@opennextjs/cloudflare';
 
 initOpenNextCloudflareForDev();
 
-const publicCsp = "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://relnets-commercial-api.ricardomartinez-e8c.workers.dev; frame-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'";
+const publicCsp = "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://relnets-commercial-api.ricardomartinez-e8c.workers.dev https://sso.relnets.com; frame-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'";
 
 const nextConfig: NextConfig = {
   async headers() {

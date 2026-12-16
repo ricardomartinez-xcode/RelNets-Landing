@@ -2,7 +2,7 @@
 Cloudflare Worker con base de datos D1 separada. El sitio público se publica en Vercel.
 
 ## Estado y activación
-La API falla de forma cerrada si no se configura RATE_SECRET y un modo administrativo válido. Sin activación, el formulario conserva el correo como alternativa.
+El registro público requiere RATE_SECRET y D1. Los endpoints administrativos permanecen bloqueados hasta configurar ADMIN_TOKEN o Keycloak. Sin RATE_SECRET, el formulario conserva el correo como alternativa.
 Modo transitorio: ADMIN_TOKEN y RATE_SECRET, independientes y aleatorios, al menos 32 bytes. Configurarlos mediante la sección Secrets del Worker o la entrada interactiva de Wrangler. Custodiar sus valores en el Vault autorizado; no incluirlos en el código, variables NEXT_PUBLIC, archivos de texto o registros.
 
 ## Modo Keycloak (preferido)

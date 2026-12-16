@@ -6,6 +6,7 @@
   "workers_dev":true,
   "preview_urls":false,
   "d1_databases":[{"binding":"DB","database_name":"relnets-commercial","database_id":"431c25f6-23b6-49d2-b442-fdae3183a139"}],
+  "send_email":[{"name":"SALES_EMAIL","destination_address":"sales@relnets.com","allowed_sender_addresses":["notificaciones@relnets.com"]}],
   "triggers":{"crons":["*/5 * * * *"]},
   "observability":{"enabled":false}
 }

@@ -40,7 +40,7 @@ const worker = {
   if(req.method!=='POST')return send({error:'Método no permitido'},405);
   const mode=authMode(env);
   const ready=Boolean(mode!=='disabled'&&env.RATE_SECRET);
-  if(path==='/health')return send({ready,authMode:mode});
+  if(path==='/health')return send({ready,authMode:mode,notificationConfigured:Boolean(env.SALES_EMAIL&&env.NOTIFICATION_TO)});
   if(!ready)return send({error:'Servicio no disponible'},503);
   try{
    if(path==='/requests'){
@@ -52,7 +52,7 @@ const worker = {
      env.DB.prepare('INSERT INTO requests(id,token_hash,name,email,company,service,description) VALUES (?,?,?,?,?,?,?)').bind(id,await hash(token),name,email,company,b.service,description),
      env.DB.prepare('INSERT INTO request_notifications(request_id) VALUES (?)').bind(id)
     ]);
-    if(env.SALES_EMAIL&&ctx?.waitUntil)ctx.waitUntil(notifyPending(env).catch(()=>{}));
+    if(env.SALES_EMAIL&&env.NOTIFICATION_TO&&ctx?.waitUntil)ctx.waitUntil(notifyPending(env).catch(()=>{}));
     return send({id,token,status:'recibida'},201);
    }
    if(path==='/track'){

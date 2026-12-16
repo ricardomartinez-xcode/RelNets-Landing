@@ -21,8 +21,8 @@ import {notifyPending} from '../commercial-worker/notifications.js';
 test('requests persist even when email fails; notifications exclude customer data and tracking keys',async()=>{
  const {call,db,env}=fixture();const r=await call('/requests',valid);assert.equal(r.status,201);
  assert.equal(db.prepare('SELECT status FROM request_notifications').get().status,'pending');
- const messages=[];env.SALES_EMAIL={async send(m){messages.push(m);return {messageId:'fixture-message'}}};
- await notifyPending(env);await notifyPending(env);assert.equal(messages.length,1);assert.equal(messages[0].to,'sales@relnets.com');
+ const messages=[];env.NOTIFICATION_TO='ops@example.invalid';env.SALES_EMAIL={async send(m){messages.push(m);return {messageId:'fixture-message'}}};
+ await notifyPending(env);await notifyPending(env);assert.equal(messages.length,1);assert.equal(messages[0].to,'ops@example.invalid');
  assert.ok(!messages[0].text.includes(r.body.token)&&!messages[0].text.includes(valid.email));assert.equal(db.prepare('SELECT status FROM request_notifications').get().status,'sent');
  const second=await call('/requests',valid);assert.equal(second.status,201);env.SALES_EMAIL={async send(){throw Object.assign(Error('unverified'),{code:'E_RECIPIENT_NOT_ALLOWED'})}};
  await notifyPending(env);assert.equal(db.prepare('SELECT status FROM request_notifications WHERE request_id=?').get(second.body.id).status,'failed');assert.equal(db.prepare('SELECT count(*) AS n FROM requests').get().n,2);

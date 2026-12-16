@@ -1,7 +1,7 @@
-export const SALES_ADDRESS='sales@relnets.com';
 export const SENDER_ADDRESS='notificaciones@relnets.com';
 export async function notifyPending(env,limit=5){
- if(!env.SALES_EMAIL)return;
+ const recipient=typeof env.NOTIFICATION_TO==='string'?env.NOTIFICATION_TO.trim().toLowerCase():'';
+ if(!env.SALES_EMAIL||!recipient||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipient))return;
  const now=Math.floor(Date.now()/1000);
  // An interrupted delivery has an unknown outcome; never automatically resend it.
  await env.DB.prepare("UPDATE request_notifications SET status='failed',last_error='delivery_unknown',updated_at=? WHERE status='sending' AND updated_at<?").bind(now,now-900).run();
@@ -12,7 +12,7 @@ export async function notifyPending(env,limit=5){
   let sent;
   try{
    // The email is intentionally only an alert; private customer data stays in D1.
-   sent=await env.SALES_EMAIL.send({from:SENDER_ADDRESS,to:SALES_ADDRESS,subject:'Nueva solicitud RelNets · '+id,text:'Se registró una nueva solicitud comercial.\nReferencia: '+id+'\nConsulta el expediente en https://relnets.com/gestion-comercial'});
+   sent=await env.SALES_EMAIL.send({from:SENDER_ADDRESS,to:recipient,subject:'Nueva solicitud RelNets · '+id,text:'Se registró una nueva solicitud comercial.\nReferencia: '+id+'\nConsulta el expediente en https://relnets.com/gestion-comercial'});
   }catch(e){
    const code=typeof e?.code==='string'&&/^E_[A-Z_]{1,60}$/.test(e.code)?e.code:'delivery_unknown';
    const retry=['E_RATE_LIMIT_EXCEEDED','E_DAILY_LIMIT_EXCEEDED','E_EMAIL_SENDING_NOT_READY'].includes(code);

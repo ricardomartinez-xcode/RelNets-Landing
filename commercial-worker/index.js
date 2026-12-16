@@ -1,3 +1,4 @@
+import {notifyPending} from './notifications.js';
 import {authMode, authorizeOidc} from './auth.js';
 const services = ['web','citas','automatizacion','sistemas','ia','diseno','otro'];
 const states = ['recibida','revision','propuesta','aceptada','cerrada'];
@@ -29,8 +30,8 @@ async function body(req) {
   const result=JSON.parse(new TextDecoder().decode(data));if(!result||typeof result!=='object'||Array.isArray(result))throw new Error('body');return result;
 }
 const worker = {
- async scheduled(event,env){await env.DB.prepare('DELETE FROM rate_limits WHERE expires < ?').bind(Math.floor(Date.now()/1000)).run();},
- async fetch(req,env){
+ async scheduled(event,env){await env.DB.prepare('DELETE FROM rate_limits WHERE expires < ?').bind(Math.floor(Date.now()/1000)).run();await notifyPending(env);},
+ async fetch(req,env,ctx){
   const origin=req.headers.get('Origin')||'';
   const path=new URL(req.url).pathname;
   const send=(d,s=200)=>reply(d,s,origin);
@@ -47,7 +48,11 @@ const worker = {
     const b=await body(req); const name=clean(b.name,100),email=clean(b.email,180),company=clean(b.company??'',100),description=clean(b.description,2500);
     if(b.website||b.consent!==true||!name||!email||! /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||company===null||!description||description.length<15||!services.includes(b.service))return send({error:'Revisa los campos y acepta el aviso de privacidad.'},400);
     const id=crypto.randomUUID(),token=crypto.randomUUID()+crypto.randomUUID();
-    await env.DB.prepare('INSERT INTO requests(id,token_hash,name,email,company,service,description) VALUES (?,?,?,?,?,?,?)').bind(id,await hash(token),name,email,company,b.service,description).run();
+    await env.DB.batch([
+     env.DB.prepare('INSERT INTO requests(id,token_hash,name,email,company,service,description) VALUES (?,?,?,?,?,?,?)').bind(id,await hash(token),name,email,company,b.service,description),
+     env.DB.prepare('INSERT INTO request_notifications(request_id) VALUES (?)').bind(id)
+    ]);
+    if(env.SALES_EMAIL&&ctx?.waitUntil)ctx.waitUntil(notifyPending(env).catch(()=>{}));
     return send({id,token,status:'recibida'},201);
    }
    if(path==='/track'){
@@ -64,7 +69,7 @@ const worker = {
     const b=await body(req);
     if(path==='/admin/list'){
      const offset=Number.isInteger(b.offset)&&b.offset>=0?Math.min(b.offset,100000):0;
-     const rows=await env.DB.prepare('SELECT id,created_at,updated_at,name,email,company,service,description,status,note FROM requests ORDER BY created_at DESC,id DESC LIMIT 51 OFFSET ?').bind(offset).all();
+     const rows=await env.DB.prepare(`SELECT requests.id,requests.created_at,requests.updated_at,name,email,company,service,description,requests.status,note,COALESCE(request_notifications.status,'pending') AS notification_status FROM requests LEFT JOIN request_notifications ON requests.id=request_notifications.request_id ORDER BY requests.created_at DESC,requests.id DESC LIMIT 51 OFFSET ?`).bind(offset).all();
      return send({items:rows.results.slice(0,50),more:rows.results.length>50});
     }
     if(path==='/admin/update'){

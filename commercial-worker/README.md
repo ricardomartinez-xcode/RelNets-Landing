@@ -2,7 +2,7 @@
 Cloudflare Worker con base de datos D1 separada. El sitio público se publica en Vercel.
 
 ## Estado y activación
-La API falla de forma cerrada si no se configura RATE_SECRET y un modo administrativo válido. Sin activación, el formulario conserva el correo como alternativa.
+El registro público requiere RATE_SECRET y D1. Los endpoints administrativos permanecen bloqueados hasta configurar ADMIN_TOKEN o Keycloak. Sin RATE_SECRET, el formulario conserva el correo como alternativa.
 Modo transitorio: ADMIN_TOKEN y RATE_SECRET, independientes y aleatorios, al menos 32 bytes. Configurarlos mediante la sección Secrets del Worker o la entrada interactiva de Wrangler. Custodiar sus valores en el Vault autorizado; no incluirlos en el código, variables NEXT_PUBLIC, archivos de texto o registros.
 
 ## Modo Keycloak (preferido)
@@ -19,4 +19,17 @@ Crear un realm nuevo y separado, relnets-commercial, en https://sso.relnets.com.
 POST /health con Origin https://relnets.com y cuerpo JSON {}. Debe devolver ready:true y authMode:keycloak cuando esté configurado. Esta comprobación confirma configuración local, no que Keycloak permita iniciar sesión; validar el flujo completo por separado.
 Ejecutar npm test, npm run lint y npm run build desde la raíz antes de publicar. Para desplegar la API, usar Wrangler con --config commercial-worker/wrangler.jsonc.
 
-Las solicitudes y sus avisos se registran de forma atómica en D1. Para activar los avisos, verifica sales@relnets.com como destino y el dominio remitente en Cloudflare Email Service; agrega a la configuración del Worker el binding send_email SALES_EMAIL restringido a ese destino y a notificaciones@relnets.com. Sin binding los avisos permanecen pendientes. El correo contiene solo el folio y enlace administrativo; nunca la clave ni los datos del cliente. Los fallos quedan registrados; los resultados inciertos no se reenvían automáticamente. No hay pagos ni carga de documentos. Definir retención, eliminación y copias de seguridad antes de recibir datos reales. No introducir material confidencial en mensajes visibles al cliente.
+Las solicitudes y sus avisos se registran de forma atómica en D1. Para activar los avisos, configura NOTIFICATION_TO con un destino verificado en Cloudflare Email Service y utiliza el binding send_email SALES_EMAIL restringido al remitente notificaciones@relnets.com. Sin binding los avisos permanecen pendientes. El correo contiene solo el folio y enlace administrativo; nunca la clave ni los datos del cliente. Los fallos quedan registrados; los resultados inciertos no se reenvían automáticamente. No hay pagos ni carga de documentos. Establecer una política de retención y respaldos antes de ampliar el tratamiento de datos. No introducir material confidencial en mensajes visibles al cliente.
+
+
+### Destino de los avisos
+
+Configura `NOTIFICATION_TO` como secreto del Worker con una dirección de destino **verificada en Cloudflare Email Service**. El binding `SALES_EMAIL` conserva la lista de remitentes autorizados y la cuenta de Cloudflare aplica restricciones de destinatarios según el plan. La dirección pública comercial se mantiene como `sales@relnets.com` independientemente del buzón interno al que llegan las alertas. No pongas direcciones privadas en el repositorio.
+
+Ejemplo para actualizar el destino sin mostrar el valor en registros (sustituye el valor localmente):
+
+`printf '%s' "$NOTIFICATION_TO" | npx wrangler secret put NOTIFICATION_TO --config commercial-worker/wrangler.jsonc`
+
+El indicador `notificationConfigured` en `/health` solo confirma que existen los bindings, **no** confirma entregabilidad. La columna `notification_status` del panel y el registro de errores en D1 muestran el resultado de cada intento.
+
+Para cambiar las alertas directamente a `sales@relnets.com`, primero habilita un plan de envío a direcciones no verificadas o verifica ese destino en Cloudflare. Conserva la cola y no reintentes automáticamente los estados de resultado incierto.

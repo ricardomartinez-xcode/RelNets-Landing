@@ -39,8 +39,8 @@ const worker = {
   if(req.method==='OPTIONS')return new Response(null,{status:204,headers:{'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type, Authorization','Access-Control-Max-Age':'600','Vary':'Origin'}});
   if(req.method!=='POST')return send({error:'Método no permitido'},405);
   const mode=authMode(env);
-  const ready=Boolean(mode!=='disabled'&&env.RATE_SECRET);
-  if(path==='/health')return send({ready,authMode:mode});
+  const ready=Boolean(env.DB&&env.RATE_SECRET);
+  if(path==='/health')return send({ready,authMode:mode,adminReady:mode!=='disabled',notificationConfigured:Boolean(env.SALES_EMAIL&&env.NOTIFICATION_TO)});
   if(!ready)return send({error:'Servicio no disponible'},503);
   try{
    if(path==='/requests'){
@@ -52,7 +52,7 @@ const worker = {
      env.DB.prepare('INSERT INTO requests(id,token_hash,name,email,company,service,description) VALUES (?,?,?,?,?,?,?)').bind(id,await hash(token),name,email,company,b.service,description),
      env.DB.prepare('INSERT INTO request_notifications(request_id) VALUES (?)').bind(id)
     ]);
-    if(env.SALES_EMAIL&&ctx?.waitUntil)ctx.waitUntil(notifyPending(env).catch(()=>{}));
+    if(env.SALES_EMAIL&&env.NOTIFICATION_TO&&ctx?.waitUntil)ctx.waitUntil(notifyPending(env).catch(()=>{}));
     return send({id,token,status:'recibida'},201);
    }
    if(path==='/track'){
@@ -63,6 +63,7 @@ const worker = {
     return send({status:row.status,service:row.service,created_at:row.created_at,updated_at:row.updated_at,note:row.note});
    }
    if(path.startsWith('/admin/')){
+    if(mode==='disabled')return send({error:'Gestión administrativa no habilitada'},503);
     if(await limited(env,req,'admin',120))return send({error:'Demasiados intentos.'},429);
     const authorized=mode==='keycloak'?await authorizeOidc(req.headers.get('Authorization')):equal(req.headers.get('Authorization'),'Bearer '+env.ADMIN_TOKEN);
     if(!authorized)return send({error:'Acceso no autorizado'},401);

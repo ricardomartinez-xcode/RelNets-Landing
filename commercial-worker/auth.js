@@ -1,6 +1,6 @@
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 
-export const ISSUER = 'https://sso.relnets.com/realms/relnets-commercial';
+export const ISSUER = 'https://sso.relnets.com/realms/auth-relnets';
 export const CLIENT = 'relnets-commercial-web';
 export const AUDIENCE = 'relnets-commercial-api';
 const ROLE = 'commercial-admin';

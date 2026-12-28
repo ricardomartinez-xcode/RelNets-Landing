@@ -6,7 +6,7 @@ export function commercialSso(): Promise<Keycloak> {
   session ??= (async () => {
     const { default: Keycloak } = await import('keycloak-js');
     const kc = new Keycloak({
-      url: 'https://sso.relnets.com',
+      url: 'https://auth.relnets.com',
       realm: 'auth-relnets',
       clientId: 'relnets-commercial-web',
     });

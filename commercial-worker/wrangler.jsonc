@@ -3,6 +3,7 @@
   "main": "index.js",
   "account_id": "e8cee5957315e28c1b4e4b2410c5fbcc",
   "compatibility_date": "2026-11-30",
+  "vars": {"OIDC_ISSUER":"https://auth.relnets.com/realms/auth-relnets"},
   "workers_dev": true,
   "preview_urls": false,
   "d1_databases": [

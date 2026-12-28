@@ -24,16 +24,17 @@ export function Admin(){
  },[]);
  useEffect(()=>{
   let active=true;
+  const timer=window.setTimeout(()=>{if(active)setError('La conexión está tardando demasiado. Puedes volver a intentarlo.')},12000);
   commercialRequest<Health>('/health',{}).then(async h=>{
    if(!active)return;
-   setHealth(h);
+   window.clearTimeout(timer);setError("");setHealth(h);
    if(!h.ready||h.authMode!=='keycloak')return;
    const kc=await commercialSso();
    if(!active)return;
    kcRef.current=kc;setSsoReady(true);
    if(kc.authenticated&&kc.token){await kc.updateToken(30);if(active&&kc.token)await load(kc.token)}
-  }).catch(()=>{if(active)setError('No se pudo inicializar el acceso comercial.')});
-  return()=>{active=false};
+  }).catch(()=>{window.clearTimeout(timer);if(active)setError('No se pudo inicializar el acceso comercial.')});
+  return()=>{active=false;window.clearTimeout(timer)};
  },[load]);
  async function currentToken(){
   const kc=kcRef.current;
@@ -58,7 +59,7 @@ export function Admin(){
   if(kcRef.current?.authenticated){try{await kcRef.current.logout({redirectUri:REDIRECT_URI})}catch{kcRef.current.clearToken();setError('La sesión local se cerró; no se pudo cerrar la sesión central.');}}
  }
  return <div className={s.stack}>
- {!health?<p role="status">Comprobando disponibilidad…</p>:!health.ready?<p className={s.feedback}>El registro y la administración comercial aún no están habilitados.</p>:!logged?
+ {!health?error?<button type="button" className={s.action} onClick={()=>window.location.reload()}>Reintentar conexión</button>:<p role="status">Comprobando disponibilidad…</p>:!health.ready?<p className={s.feedback}>El registro y la administración comercial aún no están habilitados.</p>:!logged?
  health.authMode==='disabled'?<p className={s.feedback}>Las solicitudes se registran, pero el acceso administrativo todavía requiere configurar el inicio de sesión seguro.</p>:
  health.authMode==='keycloak'?<div className={s.form}><p>Accede con tu cuenta autorizada de RelNets.</p><button className={s.action} disabled={!ssoReady||busy} onClick={()=>void login()}>Iniciar sesión con RelNets</button></div>:
  <form className={s.form} onSubmit={e=>{e.preventDefault();void load(token)}}><label>Clave administrativa<input type="password" autoComplete="off" required value={token} onChange={e=>setToken(e.target.value)}/></label><button className={s.action} disabled={busy}>Acceder</button></form>:

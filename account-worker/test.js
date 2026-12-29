@@ -32,3 +32,14 @@ assert.equal(
   "login",
 );
 assert.equal((await call("/", { method: "HEAD" })).status, 303);
+import { catalog } from "./catalog.js";
+const cards = catalog(
+  ["relnets-mail-web", "relnets-commercial-web", "https://example.invalid"].map(
+    (app) => ({ app, workspace: "w", name: "Personal" }),
+  ),
+  String,
+);
+assert.equal(cards.match(/Personal/g).length, 1);
+assert.equal(cards.match(/<a href/g).length, 2);
+assert(!cards.includes("example.invalid"));
+assert(!catalog([], String).includes("Mis aplicaciones"));

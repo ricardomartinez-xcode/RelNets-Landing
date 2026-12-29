@@ -1,3 +1,4 @@
+import { catalog } from "./catalog.js";
 import { createRemoteJWKSet, jwtVerify, EncryptJWT, jwtDecrypt } from "jose";
 const issuer = "https://auth.relnets.com/realms/auth-relnets";
 const oidc = issuer + "/protocol/openid-connect/";
@@ -164,7 +165,7 @@ export default {
       const { results } = !user.id
         ? { results: [] }
         : await DB.prepare(
-            "SELECT s.name,s.organization,g.app,g.role FROM active_spaces s LEFT JOIN active_grants g USING(user_id,workspace) WHERE s.user_id=?",
+            "SELECT s.workspace,s.name,s.organization,g.app,g.role FROM active_spaces s LEFT JOIN active_grants g USING(user_id,workspace) WHERE s.user_id=?",
           )
             .bind(user.id)
             .all();
@@ -215,7 +216,7 @@ export default {
               "</small></a>",
           )
           .join("")}</nav>
-<h2>Mis espacios</h2>${results.map((x) => "<article>" + [x.organization, x.name, x.app, x.role].filter(Boolean).map(escape).join(" · ") + "</article>").join("") || "Aún no tienes espacios."}
+${catalog(results, escape)}
 <form method="post" action="/cambiar"><button>Cambiar de cuenta</button></form><form method="post" action="/salir"><button>Cerrar sesión del portal</button></form></main></html>`,
         200,
       );

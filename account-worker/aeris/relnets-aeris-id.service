@@ -5,6 +5,7 @@ After=network-online.target astraea-orchestrator.service
 User=aeris-gateway
 WorkingDirectory=/opt/relnets-aeris-id
 EnvironmentFile=/etc/astraea-orchestrator/rnid-owner.env
+Environment=ASTRAEA_OAUTH_PUBLIC_BASE_URL=https://aeris.relnets.com
 Environment=PYTHONPATH=/usr/local/lib/astraea-gateway/releases/sso-agents29/panel
 ExecStart=/opt/astraea-orchestrator/gateway-venv/bin/python -B -m uvicorn panel:app --host 127.0.0.1 --port 18789 --no-access-log --no-proxy-headers
 Restart=on-failure

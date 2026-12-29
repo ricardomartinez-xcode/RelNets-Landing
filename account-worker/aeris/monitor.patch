@@ -1,0 +1,40 @@
+--- a/monitor.py
++++ b/monitor.py
+@@ -24,6 +24,28 @@
+  req=urllib.request.Request(url,data=None if body is None else json.dumps(body).encode(),method=method,headers=headers or {})
+  with urllib.request.urlopen(req,timeout=timeout) as r:return r.status,json.load(r)
+ 
++def panel_edge():
++ import urllib.parse
++ class Stop(urllib.request.HTTPRedirectHandler):
++  def redirect_request(self,*args):return None
++ def check_path(path):
++  req=urllib.request.Request(OAUTH_BASE+path,headers={'User-Agent':'Aeris-Health-Monitor/1.0'})
++  try:
++   with urllib.request.build_opener(Stop).open(req,timeout=3) as r:return r.status,''
++  except urllib.error.HTTPError as ex:
++   with ex:return ex.code,urllib.parse.urljoin(OAUTH_BASE+path,ex.headers.get('Location',''))
++ status,target=check_path('/admin/')
++ if status!=303 or target!=OAUTH_BASE+'/admin/oidc/start':return False
++ status,target=check_path('/admin/oidc/start')
++ dest=urllib.parse.urlsplit(target)
++ params=urllib.parse.parse_qs(dest.query)
++ return (status==303 and dest.scheme=='https' and dest.netloc=='auth.relnets.com'
++         and dest.path=='/realms/auth-relnets/protocol/openid-connect/auth'
++         and params.get('client_id')==['relnets-aeris-web']
++         and params.get('redirect_uri')==[OAUTH_BASE+'/admin/oidc/callback']
++         and params.get('code_challenge_method')==['S256']
++         and check_path('/admin/state')[0]==401 and access_edge('/recovery','GET'))
++
+ def oauth_metadata_ok(data):
+  return (data.get('issuer')==OAUTH_BASE+'/' and
+          data.get('authorization_endpoint')==OAUTH_BASE+'/authorize' and
+@@ -96,7 +118,7 @@
+     paths=['/.well-known/oauth-authorization-server','/.well-known/oauth-protected-resource/mcp']
+     headers={'User-Agent':'Aeris-Health-Monitor/1.0','Accept':'application/json'}
+     d,r=[fetch(OAUTH_BASE+p,headers=headers,timeout=8)[1] for p in paths]
+-    ok=oauth_metadata_ok(d) and r.get('resource')==OAUTH_BASE+'/mcp' and OAUTH_BASE+'/' in r.get('authorization_servers',[]) and access_edge('/consent','GET') and access_edge('/admin/','GET')
++    ok=oauth_metadata_ok(d) and r.get('resource')==OAUTH_BASE+'/mcp' and OAUTH_BASE+'/' in r.get('authorization_servers',[]) and access_edge('/consent','GET') and panel_edge()
+    else:
+     ok=False
+     try:fetch(OAUTH_BASE+'/mcp',method='POST',body={},headers={'Content-Type':'application/json','User-Agent':'Aeris-Health-Monitor/1.0'},timeout=8)

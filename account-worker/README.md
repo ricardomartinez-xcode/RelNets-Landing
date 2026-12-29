@@ -1,6 +1,6 @@
 # RelNets Account · 29 de diciembre de 2026
 
-Rama de integración sobre 6ec3ef8. El dominio account.relnets.com conserva el 302 a la consola nativa. No hay ruta pública para este Worker. Elegimos Workers y D1 por el despliegue existente de Gestión Comercial y la posibilidad de validar una base aparte sin mover DNS a Vercel.
+Producción en https://account.relnets.com con Worker relnets-id-account, versión 1a63a153-e99c-4c0a-aef6-4955064d964b y D1 relnets-id. Preview independiente en account-preview.relnets.com con relnets-account-preview. Las claves SESSION_KEY son secretos separados de Workers. No registrar valores de cookies, URLs de callback ni tokens.
 
 ## Identidad
 
@@ -16,4 +16,10 @@ Ejecutar npm ci y npm test con Node 22 y Python 3. Usar --config ./wrangler.toml
 
 Prueba en vivo del cliente con usuario temporal eliminado. Sin PKCE se recibió redirección con error de challenge. Con S256 se verificaron formulario, contraseña, código, state, intercambio, sub de UserInfo y logout 204. El formulario mostró Google y Aeris. Pruebas locales de permisos, revocación, CSRF, sesión inválida y state incorrecto. Empaquetado sin publicación.
 
-Antes del corte crear SESSION_KEY de 32 bytes aleatorios en base64 en el almacén autorizado, probar BFF en dominio aislado con callback propio, verificar enlaces nativos y vistas móviles, revocación de sesiones de Keycloak, cambio de cuenta, accesibilidad y recuperación. La sesión local dura hasta cinco minutos y salir solo cierra el portal. Faltan validaciones interactivas de Google, passkeys, MFA, aplicaciones y administrador de Aeris. Microsoft y GitHub en pausa.
+## Publicación y reversión
+
+Usar -c ./production.toml para producción y -c ./wrangler.toml para preview. Las dos bases tienen las migraciones 0001 y 0002 y una correspondencia inicial verificada por realm, con UUID internos independientes. Nunca copiar sesiones entre entornos. Los usuarios sin correspondencia solo ven enlaces de cuenta nativa y la lista vacía. La pantalla personal usa la ruta raíz del tema rnid-blue. El cierre local deja activa la sesión SSO y ofrece cerrar también en Keycloak.
+
+Validar con bash verify.sh account-preview y bash verify.sh account desde Astraea. Cada prueba necesita el cliente administrativo de migración en Hermes, crea un usuario temporal y lo elimina. Ambas pasaron login, retorno OIDC, vista sin espacios, CSRF y logout local. Comprobación de la plantilla en Chromium a 360, 768 y 1440 px sin desbordamiento. Pendientes las operaciones personales, la revocación inmediata desde Keycloak y la integración de permisos en las aplicaciones.
+
+Para revertir el dominio, reactivar primero la regla de redirección RelNets ID - Account console (7befe71447a0461b8331fd85a2a5bdba), verificar el 302 original y retirar la ruta Worker si procede. Copia del JSON en Astraea en ~/rnid-save.55ANIO/account-rule.json. Conservar D1. No modificar Access de Aeris ni PSCV.

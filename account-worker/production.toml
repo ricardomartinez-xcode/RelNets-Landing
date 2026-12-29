@@ -1,0 +1,12 @@
+name = "relnets-id-account"
+main = "index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+preview_urls = false
+routes = [{pattern="account.relnets.com/*",zone_name="relnets.com"}]
+[vars]
+STAGE="production"
+[[d1_databases]]
+binding = "DB"
+database_name = "relnets-id"
+database_id = "ee3fbc12-c9eb-4f87-b70b-530ea5eab7c4"

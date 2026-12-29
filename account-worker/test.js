@@ -24,3 +24,11 @@ assert.equal(
   ).status,
   403,
 );
+assert.equal((await call("/cambiar", { method: "POST" })).status, 403);
+assert.equal(
+  new URL(
+    (await call("/login?cambiar=1")).headers.get("location"),
+  ).searchParams.get("prompt"),
+  "login",
+);
+assert.equal((await call("/", { method: "HEAD" })).status, 303);

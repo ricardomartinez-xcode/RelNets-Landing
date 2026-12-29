@@ -1,0 +1,18 @@
+[Unit]
+Description=RelNets ID login for the Aeris owner panel
+After=network-online.target astraea-orchestrator.service
+[Service]
+User=aeris-gateway
+WorkingDirectory=/opt/relnets-aeris-id
+EnvironmentFile=/etc/astraea-orchestrator/rnid-owner.env
+Environment=PYTHONPATH=/usr/local/lib/astraea-gateway/releases/sso-agents29/panel
+ExecStart=/opt/astraea-orchestrator/gateway-venv/bin/python -B -m uvicorn panel:app --host 127.0.0.1 --port 18789 --no-access-log --no-proxy-headers
+Restart=on-failure
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+UMask=0077
+MemoryMax=180M
+[Install]
+WantedBy=multi-user.target

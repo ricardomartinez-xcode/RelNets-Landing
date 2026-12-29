@@ -1,5 +1,4 @@
 """Direct panel login. Mount only after proof and removal of the proof route."""
-import asyncio
 import base64
 import hashlib
 import os
@@ -17,7 +16,6 @@ ENDPOINT = ISSUER + '/protocol/openid-connect/'
 CLIENT = 'relnets-aeris-web'
 CALLBACK = 'https://aeris.relnets.com/admin/oidc/callback'
 COOKIE = '__Host-aeris-oidc'
-keys = jwt.PyJWKClient(ENDPOINT+'certs', timeout=5)
 router = APIRouter(prefix='/admin/oidc')
 
 
@@ -66,10 +64,20 @@ async def callback(request:Request):
                 code=q['code'],code_verifier=verifier))
             response.raise_for_status()
             token = response.json()['id_token']
-        key = await asyncio.to_thread(keys.get_signing_key_from_jwt,token)
-        claims = validate(token,key.key,digest('nonce:'+verifier))
+            certs = await client.get(ENDPOINT+'certs')
+            certs.raise_for_status()
+            kid = jwt.get_unverified_header(token)['kid']
+            key, = [k for k in jwt.PyJWKSet.from_dict(certs.json()).keys
+                    if k.key_id == kid and k.public_key_use == 'sig' and k.algorithm_name == 'RS256']
+
     except Exception:
         raise HTTPException(403,'RelNets ID unavailable') from None
+    try:
+        claims = validate(token,key.key,digest('nonce:'+verifier))
+    except (ValueError,jwt.InvalidTokenError):
+        raise HTTPException(403,'Access denied') from None
+    if not store.postgres_active():
+        raise HTTPException(503)
     identity = store.get('identity','ricardo') or {}
     panel = store.get('client','owner-panel') or {}
     if not (identity.get('owner') and identity.get('enabled',True)
@@ -82,11 +90,13 @@ async def callback(request:Request):
     sid='rnid.'+secrets.token_urlsafe(48)
     old=request.cookies.get(auth.COOKIE,'')
     with store.db() as db:
-        db.execute('DELETE FROM sessions WHERE expires<? OR hash=?',(now,hashlib.sha256(old.encode()).hexdigest()))
+        db.execute('DELETE FROM sessions WHERE expires<?',(now,))
+        db.execute('DELETE FROM sessions WHERE hash=?',(hashlib.sha256(old.encode()).hexdigest(),))
         db.execute('INSERT INTO sessions VALUES(?,?,?,?)',
                    (hashlib.sha256(sid.encode()).hexdigest(),'ricardo',secrets.token_urlsafe(32),now+ttl))
     store.audit({'sub':'ricardo','client':'owner-panel'},'admin.rnid.login')
-    # The existing proxy forwards one Set-Cookie. PKCE codes are single use.
+
     result=RedirectResponse('/admin/',303,headers={'Referrer-Policy':'no-referrer'})
+    result.delete_cookie(COOKIE,path='/',secure=True,httponly=True,samesite='lax')
     result.set_cookie(auth.COOKIE,sid,secure=True,httponly=True,samesite='strict',path='/',max_age=ttl)
     return result

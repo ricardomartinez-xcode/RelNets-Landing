@@ -15,7 +15,10 @@ test('public shell is mounted globally', () => {
 
 test('public navigation exposes the public portal and sales contact', () => {
   const shell = read('components/public/PublicShell.tsx');
-  assert.ok(shell.includes('https://app.relnets.com'));
+  for (const source of [shell, read('components/public/PublicNav.tsx')]) {
+    assert.ok(source.includes('href="/cuenta"'));
+    assert.ok(!source.includes('app.relnets.com'));
+  }
   assert.ok(shell.includes('mailto:sales@relnets.com'));
   assert.doesNotMatch(shell, /relead\.com\.mx/i);
   assert.doesNotMatch(shell, /builder/i);

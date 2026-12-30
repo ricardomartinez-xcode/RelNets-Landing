@@ -1,0 +1,11 @@
+.panel{max-width:1000px;margin:auto;padding:clamp(32px,6vw,80px) 5%;color:var(--text)}
+.panel header{margin-bottom:2rem}
+.panel h1{font-size:clamp(2.3rem,5vw,4rem);letter-spacing:-.05em;margin:.4rem 0}
+.panel h2{margin:2.2rem 0 1rem;font-size:1.5rem}
+.panel nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:1rem}
+.panel a{border:1px solid var(--border);border-radius:18px;padding:1.4rem;text-decoration:none;color:inherit;background:color-mix(in srgb,currentColor 3%,transparent)}
+.panel header+nav a:first-child{background:#1647c5;color:white}
+.panel a:hover,.panel a:focus-visible{outline:3px solid #618eff;outline-offset:2px}
+.panel span{float:right;margin-left:8px}
+.panel b{font-size:1.1rem}
+.panel small{display:block;margin-top:.65rem;font-size:.96rem;line-height:1.5}

@@ -47,7 +47,7 @@ export function PublicNav() {
     </button>
     <nav id="public-navigation" className={styles.nav} data-open={open} aria-label="Navegación principal">
       {links.map(([href, label]) => <Link key={href} href={href} aria-current={pathname === href ? 'page' : undefined} onClick={() => setOpen(false)}>{label}</Link>)}
-      <a href="https://app.relnets.com" className={styles.portal} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>Portal de clientes <span aria-hidden="true">↗</span></a>
+      <Link href="/cuenta" className={styles.portal} aria-current={pathname === "/cuenta" ? "page" : undefined} onClick={() => setOpen(false)}>Mi cuenta</Link>
       <ThemeControl />
       <Link className={styles.primary} href="/contacto" onClick={() => setOpen(false)}>Cotizar proyecto <span aria-hidden="true">↗</span></Link>
     </nav>

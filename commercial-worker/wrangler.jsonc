@@ -6,6 +6,9 @@
   "vars": {"OIDC_ISSUER":"https://auth.relnets.com/realms/auth-relnets"},
   "workers_dev": true,
   "preview_urls": false,
+  "vars": {
+    "OIDC_ISSUER": "https://sso.relnets.com/realms/auth-relnets"
+  },
   "d1_databases": [
     {
       "binding": "DB",

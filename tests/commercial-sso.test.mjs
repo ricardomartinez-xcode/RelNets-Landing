@@ -1,8 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { generateKeyPair, SignJWT } from 'jose';
 import {authMode,verifyCommercialToken,ISSUER,CLIENT,AUDIENCE} from '../commercial-worker/auth.js';
 const {privateKey,publicKey}=await generateKeyPair('RS256');
+test('Worker config declares the shared OAuth issuer consistently',()=>{
+ const config=JSON.parse(readFileSync('commercial-worker/wrangler.jsonc','utf8'));
+ assert.equal(config.vars.OIDC_ISSUER,ISSUER);
+});
 const base={typ:'Bearer',azp:CLIENT,resource_access:{[AUDIENCE]:{roles:['commercial-admin']}}};
 async function sign(claims={},opts={}){
  return new SignJWT({...base,...claims}).setProtectedHeader({alg:'RS256'}).setIssuer(opts.issuer??ISSUER).setAudience(opts.aud??AUDIENCE).setSubject('test-user').setIssuedAt().setExpirationTime(opts.exp??'5m').sign(opts.key??privateKey);
